@@ -5,17 +5,22 @@
 ---
 
 ## Part 1: OOPS Basics (Q1–Q18)
+<details>
+<summary> <B> 1) What is C#? What is the difference between C# and .NET?</B></summary>
+- **C#**
+  → C# is a modern, object-oriented and strongly typed **programming language  developed by Microsoft** . It is widely used for building **enterprise applications, REST APIs, web applications and cloud-based solutions** using the .NET platform.
+  
+  → It supports features like generics, LINQ, async/await, and pattern matching, and it’s what I use to write application logic.
+- **.NET** → 
+.NET is a development platform developed by Microsoft that provides the runtime environment, libraries, SDK, and tools required to build and execute applications.
 
-### 1) What is C#? What is the difference between C# and .NET?
-- **C#** → OOPS language
-- **.NET** → framework
+ → .NET includes several important components: CLR, CTS, CLS, FCL, BCL etc
 
-  > "C# is a modern, object-oriented and strongly typed *programming language  developed by Microsoft* . It is widely used for building *enterprise applications, REST APIs, web applications and cloud-based solutions* using the .NET platform.
+ → **C#** is not the only language on .NET. **F#** and **VB.NET** also run on it
 
-> OOP stands for Object-Oriented Programming. It is a programming paradigm that organizes code around classes and objects.
+ → In my 10 years, I've moved from .NET Framework, which was Windows-only, to modern .NET, which is cross-platform, open source, faster, and has built-in dependency injection. I use it daily to build Web APIs and scalable backend services.
+</details>
 
-> C# supports OOP through its four main pillars: Encapsulation, Inheritance, Polymorphism and Abstraction.
-These concepts help us write reusable, maintainable, modular and scalable applications."
 
 ### 2) What is OOPS? What are the main concepts of OOPS?
 1. **Class** – blueprint. Contains constructor, field, property, method.
