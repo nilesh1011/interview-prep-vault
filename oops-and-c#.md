@@ -10,6 +10,13 @@
 - **C#** → OOPS language
 - **.NET** → framework
 
+  > "C# is a modern, object-oriented and strongly typed *programming language  developed by Microsoft* . It is widely used for building *enterprise applications, REST APIs, web applications and cloud-based solutions* using the .NET platform.
+
+> OOP stands for Object-Oriented Programming. It is a programming paradigm that organizes code around classes and objects.
+
+> C# supports OOP through its four main pillars: Encapsulation, Inheritance, Polymorphism and Abstraction.
+These concepts help us write reusable, maintainable, modular and scalable applications."
+
 ### 2) What is OOPS? What are the main concepts of OOPS?
 1. **Class** – blueprint. Contains constructor, field, property, method.
 2. **Object** – used to use the class.
