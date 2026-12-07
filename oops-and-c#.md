@@ -52,6 +52,7 @@ When we write C# code, it goes through a two-step compilation process. First, th
 - **Inheritance** → Reuse
 - **Polymorphism** → Flexibility
 - **Encapsulation** → Secure
+-  **Abstraction** → Hides complexity, expose only whats needed
 
 </details>
 
