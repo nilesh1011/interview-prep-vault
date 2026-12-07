@@ -24,12 +24,26 @@
 </details>
 
 <details>
+<summary><strong>C# कोडपासून CPU पर्यंत Execution Flow (Compilation to Runtime)</strong></summary>
+
+When we write C# code, it goes through a two-step compilation process. First, the C# compiler (Roslyn) compiles the source code into IL (Intermediate Language) along with metadata, packaged inside a .dll or .exe assembly. Second, at runtime, the .NET CLR (Common Language Runtime) loads this assembly and uses the JIT (Just-In-Time) compiler to convert the IL into native machine code specific to that OS and CPU—while also handling memory management via Garbage Collection, type safety, and exception handling.
+
+
+* **Source Code (`.cs`):** तुम्ही C# कोड लिहिता.
+* **Roslyn Compiler (`csc`):** हा कोड तपासून त्याचे **IL (Intermediate Language / MSIL)** आणि **Metadata** तयार करतो आणि **Assembly (`.dll` / `.exe`)** बनवतो. *(इथपर्यंत कोड प्लॅटफॉर्म-इंडिपेंडंट असतो).*
+* **CLR (Common Language Runtime):** रनटाइममध्ये CLR ही असेंब्ली लोड करते.
+* **JIT Compiler (Just-In-Time):** CLR मधला JIT कंपायलर ज्या मेथड्स कॉल होतात त्यांनाच त्या OS/CPU च्या **Native Machine Code** मध्ये रूपांतरित करतो आणि पुढच्या कॉल्ससाठी कॅश करून ठेवतो.
+* **Runtime Services:** सोबतच CLR **Garbage Collector (GC)** द्वारे मेमरी क्लिनिंग, Security आणि Exception Handling सांभाळते.
+
+</details>
+
+<details>
 <summary><b>2) What is OOPS? What are the main concepts of OOPS?</b></summary>
 
 1. **Class** – blueprint. Contains constructor, field, property, method.
 2. **Object** – used to use the class.
 3. **Concepts** – 4 (Inheritance, Polymorphism, Encapsulation, Abstraction)
-
+4. **SOLID** - on top of 4 pillers I followed the SOLID design principle to apply OOP properly
 </details>
 
 <details>
