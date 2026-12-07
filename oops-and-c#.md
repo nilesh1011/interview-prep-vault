@@ -6,7 +6,8 @@
 
 ## Part 1: OOPS Basics (Q1–Q18)
 <details>
-<summary> <B> 1) What is C#? What is the difference between C# and .NET?</B></summary>
+<summary><b>1) What is C#? What is the difference between C# and .NET?</b></summary>
+
 - **C#**
   → C# is a modern, object-oriented and strongly typed **programming language  developed by Microsoft** . It is widely used for building **enterprise applications, REST APIs, web applications and cloud-based solutions** using the .NET platform.
   
@@ -19,96 +20,181 @@
  → **C#** is not the only language on .NET. **F#** and **VB.NET** also run on it
 
  → In my 10 years, I've moved from .NET Framework, which was Windows-only, to modern .NET, which is cross-platform, open source, faster, and has built-in dependency injection. I use it daily to build Web APIs and scalable backend services.
+
 </details>
 
+<details>
+<summary><b>2) What is OOPS? What are the main concepts of OOPS?</b></summary>
 
-### 2) What is OOPS? What are the main concepts of OOPS?
 1. **Class** – blueprint. Contains constructor, field, property, method.
 2. **Object** – used to use the class.
 3. **Concepts** – 4 (Inheritance, Polymorphism, Encapsulation, Abstraction)
 
-### 3) What are the advantages of OOPS?
+</details>
+
+<details>
+<summary><b>3) What are the advantages of OOPS?</b></summary>
+
 - **Inheritance** → Reuse
 - **Polymorphism** → Flexibility
 - **Encapsulation** → Secure
 
-### 4) Disadvantages
+</details>
+
+<details>
+<summary><b>4) Disadvantages</b></summary>
+
 - Not suitable for small apps
 
-### 5) What are classes & objects?
+</details>
+
+<details>
+<summary><b>5) What are classes & objects?</b></summary>
+
 *(no answer in notes)*
 
-### 6) What are the types of class?
+</details>
+
+<details>
+<summary><b>6) What are the types of class?</b></summary>
+
 - Abstract
 - Static
 - Partial
 - Sealed
 
-### 7) Is it possible to create an object of the class?
+</details>
+
+<details>
+<summary><b>7) Is it possible to create an object of the class?</b></summary>
+
 - Not possible for: **Abstract, Private (constructor), Static**
 
-### 8) What is a property?
+</details>
+
+<details>
+<summary><b>8) What is a property?</b></summary>
+
 - `get`, `set`
 
-### 9) Difference between Property & Function
+</details>
+
+<details>
+<summary><b>9) Difference between Property & Function</b></summary>
+
 *(no answer in notes)*
 
-### 10) Namespace
+</details>
+
+<details>
+<summary><b>10) Namespace</b></summary>
+
 - Set of related classes
 
-### 11) What is inheritance? When to use?
+</details>
+
+<details>
+<summary><b>11) What is inheritance? When to use?</b></summary>
+
 - Parent–child
 - Good for **reusability & abstraction**
 - e.g. Employee salary
 
-### 12) What are the different types of inheritance?
+</details>
+
+<details>
+<summary><b>12) What are the different types of inheritance?</b></summary>
+
 - Single
 - Multiple (via interface)
 - Multilevel
 - Hierarchical
 
-### 13) Does C# support multiple inheritance?
+</details>
+
+<details>
+<summary><b>13) Does C# support multiple inheritance?</b></summary>
+
 - **No.**
 
-### 14) How to prevent a class from being inherited?
+</details>
+
+<details>
+<summary><b>14) How to prevent a class from being inherited?</b></summary>
+
 - **Sealed** or **Static** class cannot be inherited.
 - Sealed → can create object
 - Static → cannot
 
-### 15) Are private members inherited?
+</details>
+
+<details>
+<summary><b>15) Are private members inherited?</b></summary>
+
 - No, only **public & protected**.
 
-### 16) What is abstraction? How to implement?
+</details>
+
+<details>
+<summary><b>16) What is abstraction? How to implement?</b></summary>
+
 - Showing only required things & hiding the background.
 - e.g. Car, calculate salary.
 
-### 17) What is encapsulation?
+</details>
+
+<details>
+<summary><b>17) What is encapsulation?</b></summary>
+
 - Wrapping
 - Fields are accessed through **properties**.
 
-### 18) Difference between abstraction and encapsulation
+</details>
+
+<details>
+<summary><b>18) Difference between abstraction and encapsulation</b></summary>
+
 *(no answer in notes)*
+
+</details>
 
 ---
 
 ## Part 2: Polymorphism, Overriding, Abstract vs Interface (Q19–Q37)
 
-### 19) What is polymorphism & its types?
+<details>
+<summary><b>19) What is polymorphism & its types?</b></summary>
+
 - e.g. Running
 
-### 20) What is method overloading?
+</details>
+
+<details>
+<summary><b>20) What is method overloading?</b></summary>
+
 Methods differ by:
 - Number of parameters
 - Types
 - Order
 
-### 21) When to use?
+</details>
+
+<details>
+<summary><b>21) When to use?</b></summary>
+
 - e.g. `GetUser(int id)`, `GetUser(string email)`
 
-### 22) If 2 methods are the same except return type, will the method overload, or what will happen?
+</details>
+
+<details>
+<summary><b>22) If 2 methods are the same except return type, will the method overload, or what will happen?</b></summary>
+
 - **Compile time error**
 
-### 23) Difference between overloading and overriding
+</details>
+
+<details>
+<summary><b>23) Difference between overloading and overriding</b></summary>
 
 | | A) Overloading | B) Overriding |
 |---|---|---|
@@ -118,19 +204,34 @@ Methods differ by:
 | Polymorphism | **Compile time** | **Runtime** |
 | Keywords | No special keywords | `virtual` & `override` keywords |
 
-### 24) What is the use of overriding?
+</details>
+
+<details>
+<summary><b>24) What is the use of overriding?</b></summary>
+
 - Modify or provide a new implementation.
 - e.g. Send Notification → (Email, SMS)
 - `virtual` → has default implementation
 - `abstract` → does not
 
-### 25) If a method is marked `virtual`, must we override it?
+</details>
+
+<details>
+<summary><b>25) If a method is marked <code>virtual</code>, must we override it?</b></summary>
+
 - **No.** When virtual, it has a default implementation.
 
-### 26) Difference between method overriding & hiding
+</details>
+
+<details>
+<summary><b>26) Difference between method overriding & hiding</b></summary>
+
 - Hiding uses the **`new`** keyword and gives a completely new implementation.
 
-### 27) Difference between abstract class and interface
+</details>
+
+<details>
+<summary><b>27) Difference between abstract class and interface</b></summary>
 
 | | A) Abstract class | B) Interface |
 |---|---|---|
@@ -139,48 +240,90 @@ Methods differ by:
 | Multiple inheritance | Not supported | **Supported** |
 | Constructor | Can have constructor | No constructor |
 
-### 28) When to use interface & when to use abstract class?
+</details>
+
+<details>
+<summary><b>28) When to use interface & when to use abstract class?</b></summary>
+
 *(no answer in notes)*
 
-### 29) Why use interface in a real application?
+</details>
+
+<details>
+<summary><b>29) Why use interface in a real application?</b></summary>
+
 - **Contract**
 - Example: Salary, Project, Employee
 
-### 30) Can we define a body in an interface?
+</details>
+
+<details>
+<summary><b>30) Can we define a body in an interface?</b></summary>
+
 - **No.**
 - Yes → from **C# 8.0** (default interface methods)
 
-### 31) Can we create an instance of an abstract class or interface?
+</details>
+
+<details>
+<summary><b>31) Can we create an instance of an abstract class or interface?</b></summary>
+
 - **No**, because some/all methods are not implemented.
 
-### 32) Do interfaces have constructors?
+</details>
+
+<details>
+<summary><b>32) Do interfaces have constructors?</b></summary>
+
 - **No.**
 
-### 33) Do abstract classes have constructors?
+</details>
+
+<details>
+<summary><b>33) Do abstract classes have constructors?</b></summary>
+
 - **Yes.**
 
-### 34) Difference between abstraction and abstract class
+</details>
+
+<details>
+<summary><b>34) Difference between abstraction and abstract class</b></summary>
+
 - **Abstraction** → design
 - **Abstract class** → a way of implementing abstraction
 
-### 35) Can an abstract class be sealed or static in C#?
+</details>
+
+<details>
+<summary><b>35) Can an abstract class be sealed or static in C#?</b></summary>
+
 - **No.**
 - Abstract class is used to inherit.
 - Sealed & static classes cannot be inherited.
 
-### 36) Can you declare an abstract method as private?
+</details>
+
+<details>
+<summary><b>36) Can you declare an abstract method as private?</b></summary>
+
 - **No.**
 - They are implemented in the child class, so they can't be private.
 
-### 37) Does an abstract class support multiple inheritance?
+</details>
+
+<details>
+<summary><b>37) Does an abstract class support multiple inheritance?</b></summary>
+
 - **No.**
+
+</details>
 
 ---
 
 ## Part 3: Access Specifiers, Boxing/Unboxing, Strings (Q38–Q47)
 
-### 38) What are access specifiers?
-### 40) Public, Private, Internal, Protected, Protected Internal
+<details>
+<summary><b>38) What are access specifiers? / 40) Public, Private, Internal, Protected, Protected Internal</b></summary>
 
 | Specifier | Accessible from |
 |---|---|
@@ -190,7 +333,11 @@ Methods differ by:
 | **Protected** | Same class and derived class |
 | **Protected Internal** | Same assembly + derived class in other assembly |
 
-### 41) What is boxing and unboxing?
+</details>
+
+<details>
+<summary><b>41) What is boxing and unboxing?</b></summary>
+
 - **Boxing:** converting value type to reference type
 - **Unboxing:** reference type to value type
 
@@ -200,7 +347,11 @@ object obj1 = num;     // Boxing
 int i = (int)obj1;     // Unboxing
 ```
 
-### 42) Where is it used in a real application?
+</details>
+
+<details>
+<summary><b>42) Where is it used in a real application?</b></summary>
+
 - It is used internally in **ArrayList**.
 
 ```csharp
@@ -208,76 +359,144 @@ arrayList.Add(i);            // Boxing
 int k = (int)arrayList[0];   // Unboxing
 ```
 
-### 43) Which one is explicit?
+</details>
+
+<details>
+<summary><b>43) Which one is explicit?</b></summary>
+
 - **Unboxing**
 
-### 43b) Are they good for performance?
+</details>
+
+<details>
+<summary><b>43b) Are they good for performance?</b></summary>
+
 - **No.**
 
-### 44) What are basic string operations?
+</details>
+
+<details>
+<summary><b>44) What are basic string operations?</b></summary>
+
 1. **Concatenate:** `str1 + str2`
 2. **Replace:** `str1.Replace("A", "B");`
 3. **Trim:** `str1.Trim();`
 4. **Contains:** `str1.Contains(...)`
 
-### 45) Difference between String and StringBuilder
+</details>
+
+<details>
+<summary><b>45) Difference between String and StringBuilder</b></summary>
+
 *(no answer in notes)*
 
-### 46) When to use String and StringBuilder
+</details>
+
+<details>
+<summary><b>46) When to use String and StringBuilder</b></summary>
+
 *(no answer in notes)*
 
-### 47) What is string interpolation?
+</details>
+
+<details>
+<summary><b>47) What is string interpolation?</b></summary>
+
 - Enables you to insert an expression value in a string.
 
 ```csharp
 $"I am {name}"
 ```
 
+</details>
+
 ---
 
 ## Part 4: Loops, Exceptions, Generics, Collections (Q48–Q58)
 
-### 48) What are loops & types?
+<details>
+<summary><b>48) What are loops & types?</b></summary>
+
 - `while`
 - `do while`
 - `for`
 - `foreach`
 
-### 49) What are `continue` & `break`?
+</details>
+
+<details>
+<summary><b>49) What are <code>continue</code> & <code>break</code>?</b></summary>
+
 *(no answer in notes)*
 
-### 50) What are alternatives of if-else?
+</details>
+
+<details>
+<summary><b>50) What are alternatives of if-else?</b></summary>
+
 - `switch`
 - Ternary
 - if–else if–else
 
-### 51) How to implement exception handling in C#?
+</details>
+
+<details>
+<summary><b>51) How to implement exception handling in C#?</b></summary>
+
 - `try`, `catch`, `finally`
 
-### 52) Can we execute multiple catch blocks?
+</details>
+
+<details>
+<summary><b>52) Can we execute multiple catch blocks?</b></summary>
+
 - **No.** (only the first matching catch runs)
 
-### 53) When to use `finally`?
+</details>
+
+<details>
+<summary><b>53) When to use <code>finally</code>?</b></summary>
+
 *(no answer in notes)*
 
-### 54) Can we have only a `try` block without `catch`?
+</details>
+
+<details>
+<summary><b>54) Can we have only a <code>try</code> block without <code>catch</code>?</b></summary>
+
 - **Yes**, but `finally` must be there.
 
-### 55) What is Finally & Finalize?
+</details>
+
+<details>
+<summary><b>55) What is Finally & Finalize?</b></summary>
+
 - **Finally** → used with try/catch
 - **Finalize** → garbage collector
 
-### 56) `throw ex` vs `throw`
+</details>
+
+<details>
+<summary><b>56) <code>throw ex</code> vs <code>throw</code></b></summary>
+
 - `throw ex;` → changes the stack trace
 - `throw;` → preserves the stack trace
 
-### 57) Explain Generics and its uses
+</details>
+
+<details>
+<summary><b>57) Explain Generics and its uses</b></summary>
+
 - Generics allow us to make classes and methods **type independent**.
 - `T` is any type.
 - e.g. `AreEqual()` method which will accept string & int.
 - **Problem (without generics):** involves boxing & impacts performance.
 
-### 58) What are collections & types?
+</details>
+
+<details>
+<summary><b>58) What are collections & types?</b></summary>
+
 - Used to **store, manage and manipulate data**.
 - When you get data from DB, like a list of employees, how will you manage it in your app (where to store, order, filter, etc.)?
 - There are **3 types**:
@@ -300,11 +519,14 @@ $"I am {name}"
 - They are **thread safe**.
 - Examples: `ConcurrentBag`, `ConcurrentStack`, `ConcurrentQueue`
 
+</details>
+
 ---
 
 ## Part 5: Collections Comparison, IEnumerable, Constructors (Q59–Q65)
 
-### 59) Difference between Array & ArrayList
+<details>
+<summary><b>59) Difference between Array & ArrayList</b></summary>
 
 | Feature | Array | ArrayList |
 |---|---|---|
@@ -313,7 +535,10 @@ $"I am {name}"
 | Boxing | N/A | Required |
 | Performance | Fast | Slow |
 
-### 60) ArrayList and Hashtable
+</details>
+
+<details>
+<summary><b>60) ArrayList and Hashtable</b></summary>
 
 | Feature | ArrayList | Hashtable |
 |---|---|---|
@@ -323,15 +548,27 @@ $"I am {name}"
 | Null key | N/A | Only one |
 | Performance | Slower | Faster |
 
-### 61) List and Dictionary
+</details>
+
+<details>
+<summary><b>61) List and Dictionary</b></summary>
+
 *(no answer in notes)*
 
-### 62) What is IEnumerable?
+</details>
+
+<details>
+<summary><b>62) What is IEnumerable?</b></summary>
+
 - Interface that allows a collection to be iterated using `foreach`.
 - Read-only access.
 - All collections use IEnumerable.
 
-### 63) Difference between IEnumerable & IEnumerator
+</details>
+
+<details>
+<summary><b>63) Difference between IEnumerable & IEnumerator</b></summary>
+
 - `IEnumerable` internally uses `IEnumerator` to iterate.
 
 | Feature | IEnumerable | IEnumerator |
@@ -339,7 +576,10 @@ $"I am {name}"
 | Purpose | Makes collection iterable | It actually does the iteration |
 | Example | TV set (has remote) | Remote |
 
-### 64) Difference between IEnumerable & IQueryable
+</details>
+
+<details>
+<summary><b>64) Difference between IEnumerable & IQueryable</b></summary>
 
 | | i) IEnumerable | ii) IQueryable |
 |---|---|---|
@@ -350,111 +590,226 @@ $"I am {name}"
 | Performance | Slow for large DB | Faster |
 | When to use | Small in-memory data | DB data |
 
-### 65) What is a constructor?
+</details>
+
+<details>
+<summary><b>65) What is a constructor?</b></summary>
+
 - A method which gets called **automatically** when a class object is created.
 - Same name as the class.
 - Used to set default values of the class.
+
+</details>
 
 ---
 
 ## Part 6: Constructors, Methods, Delegates (Q66–Q85)
 
-### 66) What are the types of constructors?
+<details>
+<summary><b>66) What are the types of constructors?</b></summary>
+
 - **5 types**
 
-### 67) What is a default constructor?
+</details>
+
+<details>
+<summary><b>67) What is a default constructor?</b></summary>
+
 - Automatically created.
 
-### 68) Parameterized constructor
+</details>
+
+<details>
+<summary><b>68) Parameterized constructor</b></summary>
+
 *(no answer in notes)*
 
-### 69) Static constructor
+</details>
+
+<details>
+<summary><b>69) Static constructor</b></summary>
+
 - Called only once.
 
-### 70) Can we have parameters or access specifier for a static constructor?
+</details>
+
+<details>
+<summary><b>70) Can we have parameters or access specifier for a static constructor?</b></summary>
+
 - **No.**
 
-### 71) What is a copy constructor?
+</details>
+
+<details>
+<summary><b>71) What is a copy constructor?</b></summary>
+
 *(no answer in notes)*
 
-### 72) What is a private constructor?
+</details>
+
+<details>
+<summary><b>72) What is a private constructor?</b></summary>
+
 - Can't derive this class.
 - Can't create an object of the class.
 
-### 73) What is constructor overloading?
+</details>
+
+<details>
+<summary><b>73) What is constructor overloading?</b></summary>
+
 - Defining constructors with different sets of parameters.
 
-### 74) What is a destructor?
+</details>
+
+<details>
+<summary><b>74) What is a destructor?</b></summary>
+
 - Called by the **garbage collector**.
 
-### 75) Can you create an object of a private-constructor class?
+</details>
+
+<details>
+<summary><b>75) Can you create an object of a private-constructor class?</b></summary>
+
 - **No.**
 
-### 76) Which constructor will be called first?
+</details>
+
+<details>
+<summary><b>76) Which constructor will be called first?</b></summary>
+
 - **Base class**
 
-### 77) What is a method?
+</details>
+
+<details>
+<summary><b>77) What is a method?</b></summary>
+
 - Series of statements.
 
-### 78) Difference between pass by value and pass by reference parameter
+</details>
+
+<details>
+<summary><b>78) Difference between pass by value and pass by reference parameter</b></summary>
+
 *(no answer in notes)*
 
-### 79) How to return more than one value from a method?
+</details>
+
+<details>
+<summary><b>79) How to return more than one value from a method?</b></summary>
+
 1. `ref` parameters
 2. `out` parameter
 3. Custom class
 4. Tuple
 5. ValueTuple
 
-### 80) Difference between `out` & `ref`
+</details>
+
+<details>
+<summary><b>80) Difference between <code>out</code> & <code>ref</code></b></summary>
+
 *(no answer in notes)*
 
-### 81) What is the `params` keyword?
+</details>
+
+<details>
+<summary><b>81) What is the <code>params</code> keyword?</b></summary>
+
 - You can pass **N** number of parameters.
 
-### 82) What are optional parameters?
+</details>
+
+<details>
+<summary><b>82) What are optional parameters?</b></summary>
+
 *(no answer in notes)*
 
-### 83) What are named parameters?
+</details>
+
+<details>
+<summary><b>83) What are named parameters?</b></summary>
+
 ```csharp
 emp.Add(a: 1, b: "A", c: 0.5);
 ```
 
-### 84) What is an extension method?
+</details>
+
+<details>
+<summary><b>84) What is an extension method?</b></summary>
+
 - Add new methods to an existing class **without modifying** the existing class code.
 
-### 85) What are delegates and their use?
+</details>
+
+<details>
+<summary><b>85) What are delegates and their use?</b></summary>
+
 - A variable that holds the **reference to a method**.
 - It can refer to more than one method of the same return type.
 - Used when we need to **pass a method as a parameter**.
+
+</details>
 
 ---
 
 ## Part 7: Delegates, Keywords, Static, Enum (Q86–Q98)
 
-### 86) What are multicast delegates?
+<details>
+<summary><b>86) What are multicast delegates?</b></summary>
+
 - One delegate that holds references to more than one method.
 
-### 87) What are anonymous delegates?
+</details>
+
+<details>
+<summary><b>87) What are anonymous delegates?</b></summary>
+
 - Delegates pointing to methods without a name.
 
-### 88) Difference between events & delegates
+</details>
+
+<details>
+<summary><b>88) Difference between events & delegates</b></summary>
+
 - Definition, relation.
 
-### 89) What is the `this` keyword?
+</details>
+
+<details>
+<summary><b>89) What is the <code>this</code> keyword?</b></summary>
+
 - Refers to the **current instance**.
 
-### 90) What is the purpose of the `using` keyword?
+</details>
+
+<details>
+<summary><b>90) What is the purpose of the <code>using</code> keyword?</b></summary>
+
 - `using` **directive**
 - `using` **statement** (e.g. DB connection)
 
-### 91) Can we use `using` with other classes apart from DB connection?
+</details>
+
+<details>
+<summary><b>91) Can we use <code>using</code> with other classes apart from DB connection?</b></summary>
+
 - **Yes.**
 
-### 92) Difference between `is` & `as`
+</details>
+
+<details>
+<summary><b>92) Difference between <code>is</code> & <code>as</code></b></summary>
+
 *(no answer in notes)*
 
-### 93) Difference between `readonly` & `const`
+</details>
+
+<details>
+<summary><b>93) Difference between <code>readonly</code> & <code>const</code></b></summary>
 
 | | `const` | `readonly` |
 |---|---|---|
@@ -463,7 +818,11 @@ emp.Add(a: 1, b: "A", c: 0.5);
 | Keyword | `const` | `readonly` |
 | Resolved at | **Compile time** | **Runtime** |
 
-### 94) What is a static class?
+</details>
+
+<details>
+<summary><b>94) What is a static class?</b></summary>
+
 - Cannot be inherited.
 - Object cannot be created.
 - Contains only static members.
@@ -472,27 +831,50 @@ emp.Add(a: 1, b: "A", c: 0.5);
 - Accessed using the class name directly.
 - Extension methods must be defined in a static class.
 
-### 95) Difference between `var` & `dynamic`
+</details>
+
+<details>
+<summary><b>95) Difference between <code>var</code> & <code>dynamic</code></b></summary>
+
 - `var` → compile time
 - `dynamic` → runtime
 
-### 96) What is an Enum?
+</details>
+
+<details>
+<summary><b>96) What is an Enum?</b></summary>
+
 - Group of constants.
 
-### 97) Is it possible to inherit an Enum?
+</details>
+
+<details>
+<summary><b>97) Is it possible to inherit an Enum?</b></summary>
+
 - **No**, it's sealed.
 
-### 98) `yield` keyword
+</details>
+
+<details>
+<summary><b>98) <code>yield</code> keyword</b></summary>
+
 *(no answer in notes)*
+
+</details>
 
 ---
 
 ## Part 8: LINQ, Lambda, String Immutability (Q99–Q102)
 
-### 99) What is LINQ?
+<details>
+<summary><b>99) What is LINQ?</b></summary>
+
 - Allows us to query any data source like DB, XML, collection, etc.
 
-### 100) What are the advantages & disadvantages?
+</details>
+
+<details>
+<summary><b>100) What are the advantages & disadvantages?</b></summary>
 
 **Advantages**
 - Easy to learn
@@ -504,10 +886,17 @@ emp.Add(a: 1, b: "A", c: 0.5);
 - Difficult to maintain & debug
 - Limited support for some data sources
 
-### 101) What is a Lambda expression?
+</details>
+
+<details>
+<summary><b>101) What is a Lambda expression?</b></summary>
+
 - Used to simplify the syntax of an anonymous method.
 
-### 102) Difference between `First` & `FirstOrDefault` (and `Single` / `SingleOrDefault`)
+</details>
+
+<details>
+<summary><b>102) Difference between <code>First</code> & <code>FirstOrDefault</code> (and <code>Single</code> / <code>SingleOrDefault</code>)</b></summary>
 
 | Method | Handles null (no match)? | Handles multiple matches? |
 |---|---|---|
@@ -516,7 +905,10 @@ emp.Add(a: 1, b: "A", c: 0.5);
 | `Single()` | No | No |
 | `SingleOrDefault()` | **Yes** | No |
 
-### ★ Why are strings immutable?
+</details>
+
+<details>
+<summary><b>★ Why are strings immutable?</b></summary>
 
 - जेव्हा आपण string ची value बदलतो तेव्हा जुनी memory बदलत नाही, तर **नवीन memory address वर नवीन object** तयार होतो.
 - **Intern Pool**
@@ -530,11 +922,15 @@ emp.Add(a: 1, b: "A", c: 0.5);
 - जेव्हा B ची value पण बदलतो, तेव्हा पण असेच होते. आणि GC द्वारे "Infosys" remove होते.
 - String **immutable** केले कारण यामध्ये आपण **DB connection, password, username, environment variable** हे store करतो.
 
+</details>
+
 ---
 
 ## Part 9: Quick Revision – Class Types & Related Concepts
 
-### ★ Abstract class
+<details>
+<summary><b>★ Abstract class</b></summary>
+
 - Base blueprint
 - Keyword: `abstract`
 - Constructor: **Yes**
@@ -542,25 +938,41 @@ emp.Add(a: 1, b: "A", c: 0.5);
 - Inheritance: Multiple **No**
 - Contains: concrete, virtual, abstract methods
 
-### ★ Abstract method
+</details>
+
+<details>
+<summary><b>★ Abstract method</b></summary>
+
 - **No implementation**
 - Keyword: `abstract`
 - Location: **only in abstract class**
 - Child: **mandatory** to implement
 
-### ★ Sealed class
+</details>
+
+<details>
+<summary><b>★ Sealed class</b></summary>
+
 - Sealed class is a complete class.
 - When no further implementation is required, we make the class sealed.
 - **No inheritance**
 - **Can create object**
 
-### ★ Static class
+</details>
+
+<details>
+<summary><b>★ Static class</b></summary>
+
 - Cannot be inherited
 - Can't create object using `new`
 - Access using `ClassName.Name`
 - Everything in this class should be static
 
-### ★ Interface
+</details>
+
+<details>
+<summary><b>★ Interface</b></summary>
+
 - **Contract**
 - Keyword: `interface`
 - Multiple inheritance: **Yes**
@@ -569,19 +981,31 @@ emp.Add(a: 1, b: "A", c: 0.5);
 - No implementation
 - No variable declaration
 
-### ★ Virtual method
+</details>
+
+<details>
+<summary><b>★ Virtual method</b></summary>
+
 - **Default implementation**
 - Keyword: `virtual`
 - Location: any class
 - Child: **optional** to override
 
-### ★ Partial class
+</details>
+
+<details>
+<summary><b>★ Partial class</b></summary>
+
 - Allows single class implementation to be **split into multiple physical files**.
 - Keyword: `partial`
 - Multiple developers can work on the same class.
 - It combines all parts as one class at **compile time**.
 
-### ★ Extension method
+</details>
+
+<details>
+<summary><b>★ Extension method</b></summary>
+
 - Add a new method to an existing class without disturbing it.
 - Class & method: **static**
 - `this` – the **first parameter must be `this`**
@@ -591,6 +1015,8 @@ emp.Add(a: 1, b: "A", c: 0.5);
   ```csharp
   string[] a = str.Split(',', StringSplitOptions.RemoveEmptyEntries);
   ```
+
+</details>
 
 ---
 
