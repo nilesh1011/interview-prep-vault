@@ -62,3 +62,17 @@
 * **Result:** Thread blocking आणि ThreadPool starvation टळून API चा scalability व performance टिकून राहतो.
 
 </details>
+
+<details>
+<summary><strong>CancellationToken आणि CancellationTokenSource (Definition + STAR in Marathi)</strong></summary>
+
+### Definition
+**`CancellationTokenSource`** हे cancellation signal तयार व नियंत्रित करणारे class आहे, तर **`CancellationToken`** हे त्या signal चा read-only token आहे जो methods, EF Core आणि `HttpClient` पर्यंत पास करून काम वेळेवर आणि सुरक्षितपणे थांबवता येते.
+
+### STAR
+* **Situation:** जेव्हा user request cancel करतो किंवा timeout येतो, तेव्हा चालू राहिलेले DB/HTTP/background operations अनावश्यक resources वापरत राहतात.
+* **Task:** Cancellation signal मिळाल्यावर चालू असलेले async काम cooperative पद्धतीने थांबवून resources मोकळे करणं.
+* **Action:** मी **`CancellationTokenSource`** (किंवा controller मध्ये `HttpContext.RequestAborted`) मधून **`CancellationToken`** घेऊन तो service, EF Core (`ToListAsync(ct)`) आणि `HttpClient` पर्यंत pass करतो, आणि गरज तिथे `ct.ThrowIfCancellationRequested()` वापरून काम थांबवतो.
+* **Result:** अनावश्यक DB/network load आणि resource waste कमी होऊन application चा scalability व responsiveness सुधारतो.
+
+</details>
