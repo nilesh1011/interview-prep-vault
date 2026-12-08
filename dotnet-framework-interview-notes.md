@@ -125,8 +125,22 @@
 - Thread Block
 - Unblock Thread
 - Flow
-- avoid .Result and .Wait() -Deadlock,
+- .Result and .Wait() -Deadlock,
 - ThreadPool starvation
+- Task.WhenAll and Task.WhenAny
+- CancellationToken and CancellationTokenSource
+- async Without await
+
+To Do
+- State Machine Internals (IAsyncStateMachine)
+- SynchronizationContext and ConfigureAwait
+- Task vs. ValueTask
+- Task.Run()
+
+
+
+
+
 
 ### ★ `Task.WhenAll`
 
