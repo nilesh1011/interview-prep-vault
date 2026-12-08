@@ -1,5 +1,5 @@
 <details>
-<summary><strong>What is async/await? (Definition + STAR in Marathi)</strong></summary>
+<summary><strong>What is async/await?</strong></summary>
 
 ### Definition
 `async` आणि `await` हे C# मधील कीवर्ड्स/ऑपरेटर्स आहेत जे **thread block न करता** asynchronous code लिहिण्यासाठी वापरले जातात, ज्यामुळे application चा scalability आणि responsiveness चांगला राहतो.
@@ -15,13 +15,9 @@
 
 </details>
 
-- Thread Block
-- Unblock Thread
-- Flow
-- avoid .Result and .Wait() -Deadlock, ThreadPool starvation
   
 <details>
-<summary><strong>ThreadPool Starvation म्हणजे काय? (Definition, Causes & Prevention)</strong></summary>
+<summary><strong>ThreadPool Starvation</strong></summary>
 
 ### काय आहे?
 **ThreadPool Starvation** म्हणजे जेव्हा उपलब्ध **ThreadPool threads** ब्लॉक होऊन किंवा कामात अडकून पडतात आणि नवीन requests किंवा `await` continuations चालवण्यासाठी मोकळे threads उपलब्ध राहत नाहीत—त्यामुळे latency वाढते, timeouts येतात आणि throughput कमी होतो.
@@ -64,7 +60,7 @@
 </details>
 
 <details>
-<summary><strong>CancellationToken आणि CancellationTokenSource (Definition + STAR in Marathi)</strong></summary>
+<summary><strong>CancellationToken आणि CancellationTokenSource </strong></summary>
 
 ### Definition
 **`CancellationTokenSource`** हे cancellation signal तयार व नियंत्रित करणारे class आहे, तर **`CancellationToken`** हे त्या signal चा read-only token आहे जो methods, EF Core आणि `HttpClient` पर्यंत पास करून काम वेळेवर आणि सुरक्षितपणे थांबवता येते.
@@ -74,5 +70,24 @@
 * **Task:** Cancellation signal मिळाल्यावर चालू असलेले async काम cooperative पद्धतीने थांबवून resources मोकळे करणं.
 * **Action:** मी **`CancellationTokenSource`** (किंवा controller मध्ये `HttpContext.RequestAborted`) मधून **`CancellationToken`** घेऊन तो service, EF Core (`ToListAsync(ct)`) आणि `HttpClient` पर्यंत pass करतो, आणि गरज तिथे `ct.ThrowIfCancellationRequested()` वापरून काम थांबवतो.
 * **Result:** अनावश्यक DB/network load आणि resource waste कमी होऊन application चा scalability व responsiveness सुधारतो.
+
+</details>
+
+<details>
+<summary><strong>async Without await </strong></summary>
+
+### Definition
+An **`async` method without `await`** is a method marked `async` that has no `await` inside it—it runs synchronously until return, triggers compiler warning `CS1998`, and still incurs async state machine / `Task` overhead.
+
+### Key Takeaways
+* Triggers compiler warning `CS1998` ("This async method lacks 'await' operators...").
+* Prefer returning `Task.FromResult(value)` or `Task.CompletedTask` without `async` when no `await` is needed.
+* Only leave it temporarily if you plan to add `await` right away.
+
+### STAR (मराठीत)
+* **Situation:** `async` method मध्ये `await` नसताना `CS1998` warning येतो आणि अनावश्यक state machine व task allocation overhead निर्माण होतो.
+* **Task:** अनावश्यक async overhead आणि warnings टाळून method स्वच्छ व कार्यक्षम ठेवणं.
+* **Action:** गरज नसताना `async` काढून `Task.FromResult(...)` किंवा `Task.CompletedTask` रिटर्न करतो, किंवा खरोखर async call असेल तिथे `await` वापरतो.
+* **Result:** Warning आणि अतिरिक्त allocation overhead टाळून कोड अधिक स्पष्ट राहतो.
 
 </details>
