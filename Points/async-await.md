@@ -40,3 +40,25 @@
 > "ThreadPool starvation happens when available ThreadPool threads are blocked or tied up—commonly from `.Result`/`.Wait()`, blocking I/O, or sudden traffic spikes—leaving no free threads for incoming requests or async continuations. It causes high latency and timeouts, which we avoid by using `async/await` end-to-end, avoiding blocking calls, and propagating `CancellationToken`."
 
 </details>
+
+
+
+
+<details>
+<summary><strong>.Result and .Wait() </strong></summary>
+
+### Definition
+**`.Result`** (फक्त `Task<T>` वर) आणि **`.Wait()`** (`Task` वर) हे **blocking calls** आहेत—ते task पूर्ण होईपर्यंत चालू thread ब्लॉक करतात; `.Result` रिझल्ट परत देते, तर `.Wait()` फक्त पूर्ण होण्याची वाट पाहते.
+
+### मुख्य इंटरव्ह्यू प्रश्न व उत्तरे
+* **फरक काय?** `.Result` result value देते; `.Wait()` फक्त completion साठी थांबते. दोन्ही calling thread ब्लॉक करतात.
+* **का टाळायचे?** Thread block झाल्याने **ThreadPool starvation** (विशेषतः high traffic वर) आणि काही contexts मध्ये **deadlock** होऊ शकतो; तसेच `AggregateException` येऊ शकतो.
+* **केव्हा वापरता येते?** फक्त अपवादात्मक synchronous/legacy boundaries मध्ये जिथे `await` शक्य नाही; सामान्यतः `await` किंवा `Task.WhenAll` वापरतात.
+
+### STAR (मराठीत)
+* **Situation:** `async` method चा `Task` किंवा `Task<T>` हाताळताना त्यावर `.Result` किंवा `.Wait()` वापरण्याची वेळ येते.
+* **Task:** Thread ब्लॉक न करता आणि starvation किंवा deadlock न होऊ देता काम पूर्ण करणं.
+* **Action:** मी `.Result` / `.Wait()` टाळून **end-to-end `await`** वापरतो (आणि multiple tasks साठी `await Task.WhenAll`), जेणेकरून threads मोकळे राहतील.
+* **Result:** Thread blocking आणि ThreadPool starvation टळून API चा scalability व performance टिकून राहतो.
+
+</details>
