@@ -20,3 +20,23 @@
 - Flow
 - avoid .Result and .Wait() -Deadlock, ThreadPool starvation
   
+<details>
+<summary><strong>ThreadPool Starvation म्हणजे काय? (Definition, Causes & Prevention)</strong></summary>
+
+### काय आहे?
+**ThreadPool Starvation** म्हणजे जेव्हा उपलब्ध **ThreadPool threads** ब्लॉक होऊन किंवा कामात अडकून पडतात आणि नवीन requests किंवा `await` continuations चालवण्यासाठी मोकळे threads उपलब्ध राहत नाहीत—त्यामुळे latency वाढते, timeouts येतात आणि throughput कमी होतो.
+
+### मुख्य कारणे
+* **`.Result` / `.Wait()` किंवा Blocking Calls:** Threads वाट पाहण्यात ब्लॉक होतात.
+* **Traffic Spike:** एकदम जास्त requests आल्यावर ThreadPool नवीन threads लगेच पूर्णपणे वाढवू शकत नाही.
+* **अनावश्यक `Task.Run()`:** गरज नसताना background threads वापरल्याने pool लवकर भरतो.
+
+### कसे टाळायचे?
+* पूर्ण फ्लोमध्ये **`async/await`** वापरा; `.Result` / `.Wait()` टाळा.
+* `Thread.Sleep()` ऐवजी `await Task.Delay()` आणि async I/O APIs वापरा.
+* `CancellationToken` पुढे पास करा.
+
+### 30-Second Spoken Answer
+> "ThreadPool starvation happens when available ThreadPool threads are blocked or tied up—commonly from `.Result`/`.Wait()`, blocking I/O, or sudden traffic spikes—leaving no free threads for incoming requests or async continuations. It causes high latency and timeouts, which we avoid by using `async/await` end-to-end, avoiding blocking calls, and propagating `CancellationToken`."
+
+</details>
