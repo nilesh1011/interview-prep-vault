@@ -77,12 +77,12 @@ At this level, interviewers expect design decisions and trade-offs, not just def
 ## Tier 3: Architecture, Microservices, and Cloud
 
 ### Microservices and design
-- [x] SOLID, CQRS, Saga, API Composition, Circuit Breaker, gRPC, RabbitMQ, Polly
+- [x] SOLID, CQRS, Saga, API Composition, Circuit Breaker, gRPC, RabbitMQ, Polly, Option Pattern
 - [ ] Clean architecture and DDD basics
 - [ ] Outbox pattern
 - [ ] Distributed tracing
 - [ ] Eventual consistency
-- [ ] Why, or why not, to choose microservices over a monolith
+- [x] Why, or why not, to choose microservices over a monolith
 
 ### AWS (5 years: explain a real setup, not definitions)
 - [ ] **Compute:** EC2, ECS / EKS, Lambda
