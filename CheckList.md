@@ -35,25 +35,25 @@ At this level, interviewers expect design decisions and trade-offs, not just def
 ## Tier 2: Core Technical Depth
 
 ### C# and .NET
-- [x] OOPS, generics, delegates, collections, DI lifetimes, middleware, Options pattern, filters
-- [ ] `async` / `await` internals, `Task.Run`, deadlocks, `CancellationToken`, `ConfigureAwait`
+- [x] OOPS, generics, delegates, collections, DI lifetimes, middleware, Options pattern, filters, CancellationToken, Task.Run, `async` / `await`, Memory and GC
+- [ ] `async` / `await` internals, ConfigureAwait
 - [ ] Threading: `lock`, `SemaphoreSlim`, thread safety, `Parallel`
-- [ ] Memory and GC, the `IDisposable` pattern
+- [ ] The `IDisposable` pattern
 - [ ] Newer C# features: records, nullable reference types, pattern matching
 - [ ] What changed from .NET Framework to .NET 6 / 8 / 9
 
 ### Web API and Security
-- [x] REST, status codes, idempotency, JWT, CORS
-- [ ] OAuth2 / OpenID Connect, refresh-token flow
+- [x] REST, status codes, idempotency, JWT, CORS, refresh-token flow
+- [ ] OAuth2 / OpenID Connect, 
 - [ ] Role-based vs policy-based authorization
 - [ ] OWASP basics: SQL injection, XSS, CSRF, secrets management
-- [ ] API versioning, rate limiting, pagination and filtering design, DTO vs entity
+- [x] API versioning, rate limiting, pagination and filtering design, DTO vs entity
 
 ### SQL Server (5 years means deep questions)
 - [x] Indexes, joins, CTE, window functions, deadlocks, ACID
-- [ ] Execution plans and index tuning
+- [x] Execution plans and index tuning
 - [ ] Isolation levels and transactions
-- [ ] Stored procedure optimization
+- [x] Stored procedure optimization
 - [ ] Pagination approaches, normalization
 
 ### EF Core
@@ -65,10 +65,10 @@ At this level, interviewers expect design decisions and trade-offs, not just def
 
 ### Angular (5 years)
 - [x] Lifecycle hooks, RxJS, change detection, signals, lazy loading, guards
-- [ ] HTTP interceptors
+- [x] HTTP interceptors
 - [ ] NgRx / state management
 - [ ] Standalone components and the new `@if` / `@for` syntax
-- [ ] Performance tuning (OnPush, `trackBy`, `@defer`)
+- [x] Performance tuning (OnPush, `trackBy`, `@defer`)
 - [ ] Jasmine / Karma testing
 - [ ] Project and module structure for large apps
 
@@ -86,12 +86,13 @@ At this level, interviewers expect design decisions and trade-offs, not just def
 
 ### AWS (5 years: explain a real setup, not definitions)
 - [ ] **Compute:** EC2, ECS / EKS, Lambda
-- [ ] **Data:** S3, RDS, DynamoDB
+- [x] EC2, S3, CloudWatch, CodePipeline or GitHub Actions, API Gateway
+- [ ] **Data:** RDS, DynamoDB
 - [ ] **Messaging:** SQS, SNS
-- [ ] **Edge and API:** API Gateway, CloudFront
-- [ ] **Security and operations:** IAM, VPC, CloudWatch, Secrets Manager
-- [ ] **Infrastructure and delivery:** CloudFormation / CDK, CodePipeline or GitHub Actions
-- [ ] How your .NET app was deployed, monitored, scaled, and secured on AWS
+- [ ] **Edge and API:** CloudFront
+- [ ] **Security and operations:** IAM, VPC, Secrets Manager
+- [ ] **Infrastructure and delivery:** CloudFormation / CDK, 
+- [x] How your .NET app was deployed, monitored, scaled, and secured on AWS
 
 ---
 
