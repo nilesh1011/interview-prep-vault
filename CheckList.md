@@ -45,7 +45,7 @@ At this level, interviewers expect design decisions and trade-offs, not just def
 ### Web API and Security
 - [x] REST, status codes, idempotency, JWT, CORS, refresh-token flow
 - [ ] OAuth2 / OpenID Connect, 
-- [ ] Role-based vs policy-based authorization
+- [ ] Role-based vs Claim-based vs policy-based authorization
 - [ ] OWASP basics: SQL injection, XSS, CSRF, secrets management
 - [x] API versioning, rate limiting, pagination and filtering design, DTO vs entity
 
