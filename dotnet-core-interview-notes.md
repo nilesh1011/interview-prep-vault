@@ -355,6 +355,9 @@ public ActionResult GoToAbout()
 ### DNS Handling
 - हे दर **2 minutes** ने handler **recycle** करते, त्यामुळे Socket Exhaustion ही टळते आणि **DNS changes** पण manage होतात.
 
+- ### Interview -
+  In the logs I saw socket exhaustion errors. When I checked the code, the services were creating a new HttpClient for each REST call. After each request, the socket stays in TIME_WAIT for about four minutes, so under load we ran out of ports. We switched to IHttpClientFactory through Refit's typed clients, which pools and reuses connections instead of opening a new one each time. That removed the exhaustion, and it also handles DNS refresh by recycling handlers
+
 ---
 
 ## gRPC (Google Remote Procedure Call)
