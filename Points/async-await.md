@@ -71,6 +71,104 @@
 * **Action:** मी **`CancellationTokenSource`** (किंवा controller मध्ये `HttpContext.RequestAborted`) मधून **`CancellationToken`** घेऊन तो service, EF Core (`ToListAsync(ct)`) आणि `HttpClient` पर्यंत pass करतो, आणि गरज तिथे `ct.ThrowIfCancellationRequested()` वापरून काम थांबवतो.
 * **Result:** अनावश्यक DB/network load आणि resource waste कमी होऊन application चा scalability व responsiveness सुधारतो.
 
+# CancellationToken Flow: Angular पासून EF Core पर्यंत
+
+## थोडक्यात
+
+UI कडून `CancellationToken` थेट जात नाही. UI फक्त HTTP request रद्द करतो (tab बंद करणे, navigate करणे, किंवा Angular मध्ये subscription `unsubscribe` करणे). ASP.NET Core ते connection बंद होणं ओळखतो आणि `HttpContext.RequestAborted` token ला cancel करतो. तेच token action method मध्ये parameter म्हणून inject होतं.
+
+## पूर्ण Flow
+
+### 1. UI (Angular)
+
+User ने search करताना नवीन टाईप केलं, म्हणून आधीची request रद्द करायची आहे.
+
+```typescript
+this.search$.pipe(
+  switchMap(term => this.http.get('/api/orders?term=' + term))
+).subscribe(...);
+```
+
+`switchMap` आधीची HTTP request आपोआप `unsubscribe` करतो, आणि browser ते connection abort करतो.
+
+### 2. Kestrel / ASP.NET Core
+
+Connection तुटलेलं ओळखतो आणि `HttpContext.RequestAborted` token cancel करतो.
+
+### 3. Model Binding
+
+Action method मध्ये `CancellationToken` parameter असेल, तर framework `RequestAborted` token आपोआप त्यात भरतो.
+
+```csharp
+[HttpGet]
+public async Task<IActionResult> GetOrders(string term, CancellationToken ct)
+{
+    var result = await _service.SearchAsync(term, ct);
+    return Ok(result);
+}
+```
+
+### 4. Service Layer
+
+Token पुढे pass करा.
+
+```csharp
+public async Task<List<Order>> SearchAsync(string term, CancellationToken ct)
+{
+    return await _repo.GetOrdersAsync(term, ct);
+}
+```
+
+### 5. Repository / EF Core
+
+Token EF ला द्या.
+
+```csharp
+return await _context.Orders
+    .Where(o => o.Name.Contains(term))
+    .ToListAsync(ct);
+```
+
+### 6. Cancel झाल्यावर काय होतं
+
+- EF Core चालू असलेली SQL query रद्द करतो.
+- `OperationCanceledException` (किंवा `TaskCanceledException`) throw होतो.
+- तो वर bubble होतो आणि request थांबते.
+- ASP.NET Core हा exception शांतपणे हाताळतो. Client ला response जात नाही, कारण connection आधीच बंद आहे.
+
+## Flow Diagram
+
+```
+Angular (unsubscribe / switchMap)
+        |
+        v
+Browser aborts HTTP request
+        |
+        v
+Kestrel detects disconnect -> HttpContext.RequestAborted cancelled
+        |
+        v
+Model binding -> Controller action (CancellationToken ct)
+        |
+        v
+Service (ct) -> Repository (ct) -> EF Core ToListAsync(ct)
+        |
+        v
+SQL query cancelled -> OperationCanceledException -> request ends
+```
+
+## महत्त्वाचे मुद्दे
+
+- Token **प्रत्येक layer मधून पुढे pass करा** (controller, service, repository, `HttpClient` calls). एका layer ने सोडला, तर तिथून पुढचं काम cancel होत नाही.
+- CPU-bound loop मध्ये `ct.ThrowIfCancellationRequested()` मॅन्युअली टाका.
+- `OperationCanceledException` catch करून error म्हणून log करू नका. हा सामान्य प्रकार आहे.
+- **फायदा:** User ने request रद्द केल्यावर server वर उगाच DB/API काम चालू राहत नाही, म्हणून संसाधनं वाचतात.
+
+## Interview मध्ये सांगण्यासाठी
+
+> "Client ने request abort केली की ASP.NET Core `RequestAborted` token cancel करतो. Action method च्या `CancellationToken` parameter मध्ये तेच token bind होतं. मी ते service आणि EF Core `ToListAsync(ct)` पर्यंत पास करतो, म्हणजे अनावश्यक query आणि काम थांबतं."
+
+
 </details>
 
 <details>
