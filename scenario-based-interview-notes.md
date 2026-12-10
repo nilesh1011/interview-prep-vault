@@ -140,3 +140,209 @@
 - **`CanDeactivate`** route guard
 - **`ngOnDestroy`** – हे surely execute होत नाही, कारण tab close केला तर API call जाण्याआधीच page close होतो.
 - दुसऱ्या page वर गेलो तरीही save होण्याची guarantee नाही. **[unclear]**
+
+
+# .NET Core मध्ये File Upload: S3 Pre-signed URL vs थेट API
+
+या document मध्ये file upload करण्याच्या दोन्ही पद्धती, त्यांचा code, तुलना आणि interview साठी उत्तर दिलेलं आहे.
+
+---
+
+## Approach १: S3 Pre-signed URL (Direct upload)
+
+### कसं काम करतं
+1. Client आपल्या API ला सांगतो: "मला `photo.jpg` upload करायचा आहे".
+2. API user ची तपासणी करते (authentication, file type, size) आणि short-lived pre-signed URL तयार करते.
+3. API ते URL आणि object key client ला परत देते.
+4. Client **थेट S3 ला** `PUT` request करून file upload करतो.
+5. Upload झाल्यावर S3 event किंवा client चा "confirm" call यामुळे API database मध्ये metadata save करते.
+
+### API Code (URL तयार करणं)
+
+NuGet package: `AWSSDK.S3`
+
+```csharp
+using Amazon.S3;
+using Amazon.S3.Model;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class FilesController : ControllerBase
+{
+    private readonly IAmazonS3 _s3Client;
+
+    public FilesController(IAmazonS3 s3Client) => _s3Client = s3Client;
+
+    [HttpPost("upload-url")]
+    public IActionResult GetUploadUrl(string fileName, string contentType)
+    {
+        var key = $"uploads/{Guid.NewGuid()}_{fileName}"; // unique key
+
+        var request = new GetPreSignedUrlRequest
+        {
+            BucketName = "my-bucket",
+            Key = key,
+            Verb = HttpVerb.PUT,
+            Expires = DateTime.UtcNow.AddMinutes(10), // कमी वेळ
+            ContentType = contentType
+        };
+
+        var url = _s3Client.GetPreSignedURL(request);
+        return Ok(new { url, key });
+    }
+}
+```
+
+### Client Code
+
+```javascript
+// 1. API कडून URL मागवा
+const res = await fetch(
+  `/api/files/upload-url?fileName=${file.name}&contentType=${file.type}`,
+  { method: "POST" }
+);
+const { url, key } = await res.json();
+
+// 2. थेट S3 ला upload करा
+await fetch(url, {
+  method: "PUT",
+  headers: { "Content-Type": file.type },
+  body: file
+});
+```
+
+### फायदे
+- File आपल्या server मधून जात नाही, त्यामुळे memory, CPU आणि bandwidth वाचतात.
+- मोठ्या files आणि जास्त traffic साठी खूप चांगलं scale होतं.
+- मोठ्या files साठी multipart upload वापरता येतो (parallel upload, failed part चा retry, 5 TB पर्यंत).
+
+### तोटे
+- Steps जास्त आहेत (URL मागवणं, upload, confirm).
+- File save होण्याआधी server वर content validate करता येत नाही. ते upload नंतर S3 event + Lambda ने करावं लागतं.
+- Pre-signed PUT मध्ये max size सक्तीने लागू करता येत नाही. त्यासाठी pre-signed **POST** आणि `content-length-range` condition वापरा.
+
+### सुरक्षेसाठी काय करावं
+- Short expiry ठेवा (5 ते 15 मिनिटं).
+- Object key server वरच तयार करा, client च्या file name वर विश्वास ठेवू नका.
+- URL देण्याआधी user authenticate करा.
+- Bucket private ठेवा आणि CORS फक्त आपल्या domain साठी चालू करा.
+- IAM role ला minimum permission द्या (फक्त त्या prefix वर `s3:PutObject`).
+
+---
+
+## Approach २: थेट API द्वारे Upload (`IFormFile`)
+
+### कसं काम करतं
+Client `multipart/form-data` म्हणून file आपल्या API ला पाठवतो. API ती file तपासते आणि S3 किंवा disk वर save करते.
+
+### API Code
+
+```csharp
+[HttpPost("upload")]
+[RequestSizeLimit(50_000_000)] // 50 MB max
+public async Task<IActionResult> Upload(IFormFile file)
+{
+    if (file == null || file.Length == 0)
+        return BadRequest("File निवडलेली नाही.");
+
+    var allowed = new[] { ".jpg", ".png", ".pdf" };
+    var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+    if (!allowed.Contains(ext))
+        return BadRequest("हा file type चालणार नाही.");
+
+    var key = $"uploads/{Guid.NewGuid()}{ext}"; // client चं नाव वापरू नका
+
+    using var stream = file.OpenReadStream();
+    await _s3Client.PutObjectAsync(new PutObjectRequest
+    {
+        BucketName = "my-bucket",
+        Key = key,
+        InputStream = stream,
+        ContentType = file.ContentType
+    });
+
+    return Ok(new { key });
+}
+```
+
+Disk वर save करायचं असेल तर:
+
+```csharp
+var path = Path.Combine("wwwroot/uploads", $"{Guid.NewGuid()}{ext}");
+using var fs = new FileStream(path, FileMode.Create);
+await file.CopyToAsync(fs);
+```
+
+### Multiple files
+
+```csharp
+public async Task<IActionResult> Upload(List<IFormFile> files) { /* प्रत्येक file साठी loop */ }
+```
+
+### Client Code
+
+```javascript
+const formData = new FormData();
+formData.append("file", file);
+await fetch("/api/files/upload", { method: "POST", body: formData });
+```
+
+### मोठ्या files साठी Limits (`Program.cs`)
+
+```csharp
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 100_000_000);
+builder.Services.Configure<FormOptions>(o => o.MultipartBodyLengthLimit = 100_000_000);
+```
+
+`IFormFile` file ला memory किंवा temp file मध्ये buffer करते. खूप मोठ्या files साठी `MultipartReader` ने request body थेट stream करा, म्हणजे memory कमी वापरली जाते.
+
+### फायदे
+- सोपं आहे, फक्त एक call.
+- Save करण्याआधीच server वर पूर्ण validation करता येतं (type, size, magic bytes, virus scan).
+
+### तोटे
+- File server मधून जाते, त्यामुळे memory आणि bandwidth जास्त लागतात.
+- मोठ्या files किंवा जास्त users असतील तर scale होणं कठीण.
+- मोठ्या files साठी streaming करावं लागतं, नाहीतर memory भरते.
+
+### महत्त्वाचं
+Extension सहज खोटी करता येते. म्हणून file चा खरा content (magic bytes) पण तपासा.
+
+---
+
+## तुलना
+
+| मुद्दा | Pre-signed URL | थेट API |
+|---|---|---|
+| File server मधून जाते का | नाही | हो |
+| Server वरचा load | खूप कमी | जास्त |
+| Scalability | उत्तम | मर्यादित |
+| Save आधी validation | नाही (नंतर event ने) | हो |
+| सोपेपणा | थोडे जास्त steps | सोपं |
+| कोणासाठी बेस्ट | मोठ्या files, जास्त traffic | लहान files, कडक validation |
+
+---
+
+## कोणतं Best?
+
+**सर्वसाधारणपणे Pre-signed URL हा चांगला approach आहे**, विशेषतः production आणि scalable applications साठी, कारण तो server वरचा भार काढून टाकतो.
+
+पण "सगळीकडे हाच best" असं नाही, परिस्थितीनुसार निवडा:
+
+- **मोठ्या files (video, PDF), जास्त users, scalable system** → Pre-signed URL
+- **लहान files (profile photo, छोटे documents), आणि save आधी कडक validation हवं** → थेट API
+
+---
+
+## Upload नंतरचे महत्त्वाचे मुद्दे (Pre-signed URL साठी)
+
+- **Upload यशस्वी झाला हे कसं कळेल?** S3 event notification (SQS, SNS किंवा Lambda) वापरा, किंवा client कडून "confirm" API call घ्या.
+- **Validation / virus scan:** S3 event ने Lambda trigger करा आणि file type तपासा, virus scan करा, thumbnail बनवा.
+- **Download:** short expiry असलेला pre-signed **GET** URL द्या, किंवा CloudFront वापरा.
+
+---
+
+## Interview मध्ये सांगण्यासाठी उत्तर
+
+> "File upload साठी मी दोन पद्धती वापरू शकतो. पहिली, थेट API द्वारे `IFormFile` वापरून. ती सोपी आहे आणि save आधी validation करता येतं, पण file server मधून जाते म्हणून लहान files साठी योग्य आहे. दुसरी, S3 pre-signed URL. यात API फक्त short-lived URL देते आणि client थेट S3 ला upload करतो, त्यामुळे server वर load येत नाही आणि application चांगलं scale होतं. म्हणून मोठ्या files आणि जास्त traffic साठी मी pre-signed URL निवडेन, आणि upload नंतर S3 event + Lambda ने validation आणि virus scan करेन. सुरक्षेसाठी short expiry, unique key, private bucket आणि minimum IAM permission ठेवेन."
