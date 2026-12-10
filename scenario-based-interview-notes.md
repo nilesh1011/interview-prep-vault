@@ -346,3 +346,174 @@ Extension सहज खोटी करता येते. म्हणून f
 ## Interview मध्ये सांगण्यासाठी उत्तर
 
 > "File upload साठी मी दोन पद्धती वापरू शकतो. पहिली, थेट API द्वारे `IFormFile` वापरून. ती सोपी आहे आणि save आधी validation करता येतं, पण file server मधून जाते म्हणून लहान files साठी योग्य आहे. दुसरी, S3 pre-signed URL. यात API फक्त short-lived URL देते आणि client थेट S3 ला upload करतो, त्यामुळे server वर load येत नाही आणि application चांगलं scale होतं. म्हणून मोठ्या files आणि जास्त traffic साठी मी pre-signed URL निवडेन, आणि upload नंतर S3 event + Lambda ने validation आणि virus scan करेन. सुरक्षेसाठी short expiry, unique key, private bucket आणि minimum IAM permission ठेवेन."
+
+
+
+
+# Monolith चं Microservices मध्ये रूपांतर (Interview उत्तर)
+
+
+## टप्पा १: तयारी आणि धोरण
+
+<details>
+<summary><b>१. Big-bang rewrite नको, Strangler Fig Pattern वापरा</b></summary>
+
+<br>
+
+सगळं एकदम पुन्हा लिहिण्याऐवजी टप्प्याटप्प्याने migration करायचं.
+
+- Monolith समोर **API Gateway** ठेवा.
+- एकेक capability नवीन service मध्ये काढा.
+- त्या capability चा traffic नवीन service कडे वळवा.
+- असं करत करत monolith हळूहळू लहान होत जातं.
+
+</details>
+
+---
+
+## टप्पा २: Service चे boundaries ठरवणं (प्राधान्यक्रमानुसार)
+
+<details>
+<summary><b>२. Business capability नुसार विभागणी (सर्वात महत्त्वाचा निकष)</b></summary>
+
+<br>
+
+Technical layer (UI, DB) नुसार नाही, तर system काय करते त्यानुसार विभागा: orders, payments, notifications. म्हणजे repos आणि services capability वर आधारित असतील. हा domain-driven design चा विचार आहे.
+
+</details>
+
+<details>
+<summary><b>३. Coupling नुसार</b></summary>
+
+<br>
+
+जी functions एकमेकांवर खूप अवलंबून आहेत त्या एकाच service मध्ये ठेवा (high cohesion, low coupling). नाहीतर services मध्ये सतत network calls होतील आणि performance व complexity वाढेल.
+
+</details>
+
+<details>
+<summary><b>४. Scalability नुसार</b></summary>
+
+<br>
+
+ज्या भागावर जास्त किंवा वेगळा load आहे, त्याची वेगळी service करा. म्हणजे फक्त तोच भाग scale करता येतो, पूर्ण application नाही.
+
+</details>
+
+<details>
+<summary><b>५. Technology नुसार</b></summary>
+
+<br>
+
+एखादा भाग वेगळ्या technology मध्ये चांगला चालतो (उदा. ML साठी Python), तर त्याची वेगळी microservice बनवा.
+
+</details>
+
+<details>
+<summary><b>६. Deployment frequency नुसार</b></summary>
+
+<br>
+
+ज्या भागात वारंवार बदल होतात, तो वेगळा करा. म्हणजे इतर code ला किंवा services ना त्रास न देता तो स्वतंत्रपणे deploy करता येतो.
+
+</details>
+
+<details>
+<summary><b>७. Team ownership नुसार</b></summary>
+
+<br>
+
+एक team एका service ची मालक असते (Conway's Law). उदा. email/notifications team स्वतःची service स्वतः build, test आणि deploy करते.
+
+**टीप:** वेगळा repo असायलाच हवा असं नाही. "वेगळा repo, किंवा किमान स्वतंत्रपणे deploy होणारी service" असं म्हणा. Mono-repo मध्ये स्वतंत्र pipelines ठेवूनही हे करता येतं.
+
+</details>
+
+---
+
+## टप्पा ३: Migration ची सुरुवात
+
+<details>
+<summary><b>८. कमी धोक्याच्या module पासून सुरुवात</b></summary>
+
+<br>
+
+कमी coupled असलेली service आधी काढा, जसं notifications किंवा email. त्यातून शिकून पुढच्या services कडे जा.
+
+</details>
+
+---
+
+## टप्पा ४: तांत्रिक रचना
+
+<details>
+<summary><b>९. Database per service</b></summary>
+
+<br>
+
+प्रत्येक service चा स्वतःचा data असावा. Code वेगळा आणि database एकच ठेवला तर coupling तसंच राहतं.
+
+- Tables हळूहळू वेगळे करा.
+- Services मधले joins API किंवा events ने बदला.
+- Transition च्या काळात events द्वारे data sync ठेवा.
+
+हा migration मधला सर्वात अवघड भाग आहे.
+
+</details>
+
+<details>
+<summary><b>१०. Communication</b></summary>
+
+<br>
+
+- **Synchronous:** REST / gRPC
+- **Asynchronous:** Message queue (SQS, Kafka, RabbitMQ)
+
+शक्य तिथे async वापरा, म्हणजे runtime वर tight coupling येत नाही.
+
+</details>
+
+<details>
+<summary><b>११. Data consistency</b></summary>
+
+<br>
+
+Services मध्ये एकत्र transaction होत नाही. म्हणून **Saga pattern** (choreography किंवा orchestration) आणि eventual consistency वापरा. काही चुकलं तर compensating action करा.
+
+</details>
+
+<details>
+<summary><b>१२. Resilience</b></summary>
+
+<br>
+
+एखादी service बंद पडली तर:
+
+- Retries आणि timeouts
+- Circuit breaker (.NET मध्ये **Polly**)
+- Fallback
+
+</details>
+
+---
+
+## टप्पा ५: Supporting infrastructure
+
+<details>
+<summary><b>१३. Platform आणि tooling</b></summary>
+
+<br>
+
+- API Gateway
+- Containers (Docker, Kubernetes / ECS)
+- प्रत्येक service साठी वेगळा CI/CD
+- Centralized logging
+- Distributed tracing
+- Monitoring
+
+</details>
+
+---
+
+
+
