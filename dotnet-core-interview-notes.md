@@ -428,3 +428,20 @@ Producer → Exchange (Direct / Fanout / Topic) → Queue (FIFO) → Consumer
                                                       ↓ (retry fails)
                                                  Dead Letter Queue (DLQ) + notification
 ```
+<details>
+<summary><strong>Minimal API (मिनिमल एपीआय) — Definition + Comparison + STAR (मराठीत)</strong></summary>
+
+### Definition
+**Minimal API** म्हणजे ASP.NET Core मध्ये `Controller` classes टाळून `MapGet` / `MapPost` सारख्या methods द्वारे कमी boilerplate मध्ये HTTP endpoints तयार करण्याची हलकी व आधुनिक पद्धत.
+
+### मुख्य मुद्दे
+* कमी boilerplate आणि स्वच्छ endpoint mapping; DI, filters, auth आणि middleware सर्व सपोर्टेड.
+* मोठे झाल्यास `MapGroup` आणि extension methods वापरून endpoints व्यवस्थित विभागता येतात.
+
+### STAR
+* **Situation:** Microservice किंवा focused API मध्ये अनावश्यक controller boilerplate न ठेवता endpoints पटकन व स्वच्छ करायचे असतात.
+* **Task:** कमी code मध्ये maintainable, testable आणि production-ready endpoints तयार करणे.
+* **Action:** Minimal API (`MapGet`/`MapPost`, `MapGroup`, DI, `CancellationToken` आणि filters) वापरून endpoints स्पष्ट व modular ठेवतो.
+* **Result:** Boilerplate कमी होऊन development वेगवान आणि कोड अधिक वाचनीय राहतो.
+
+</details>
