@@ -130,54 +130,12 @@
 - Task.WhenAll and Task.WhenAny
 - CancellationToken and CancellationTokenSource
 - async Without await
+- Task vs. ValueTask
 
 To Do
 - State Machine Internals (IAsyncStateMachine)
 - SynchronizationContext and ConfigureAwait
-- Task vs. ValueTask
 - Task.Run()
-
-
-
-
-
-
-### ★ `Task.WhenAll`
-
-- हे .NET मधील एक **asynchronous method** आहे, जिचा वापर **एकाच वेळी अनेक tasks concurrently / parallelly** पार पाडण्यासाठी केला जातो.
-- जेव्हा **multiple methods independent** असतात तेव्हा हे use होते.
-  - उदा. multiple microservices किंवा 3rd-party APIs कडून data fetch करायचा आहे.
-- **Exception:**
-  - आपल्याला जर **सर्व tasks execution mandatory** असेल, तर `try-catch` हे main method मध्ये वापरावे.
-  - जर एखाद्या task मध्ये error आला तरी पुढे जायचे असेल, तर **Circuit Breaker (Polly)** वापरावे.
-  - **Flatten** – for combining all errors (`AggregateException`).
-
-### ★ `Task.WhenAny`
-
-- यामध्ये **कोणतीही task पहिला execute झाली की** हे पुढे जाते, सगळ्यांसाठी wait करत नाही.
-- **Scenario:**
-  - समजा Task 1 हे third-party API ला call करतो, पण त्याचा response **3 seconds च्या आत** आला नाही तर आपल्याला पुढे जायचे आहे.
-  - त्यासाठी Task 2 हे **timeout** साठी use केले जाते, जेणेकरून Task 1 चा response 3 sec च्या आत आला नाही तर Task 2 complete होते आणि पुढे जाता येते.
-- **उदा.:**
-  - **Task 1** → Payment API
-  - **Task 2** → 3 sec delay
-  - ज्यावेळी Task 2 execute होईल, त्यावेळी **"payment pending"** दाखवतो आणि background ला payment complete होईल.
-
-```csharp
-var paymentTask = CallPaymentApiAsync();
-var timeoutTask = Task.Delay(TimeSpan.FromSeconds(3));
-
-var finished = await Task.WhenAny(paymentTask, timeoutTask);
-
-if (finished == paymentTask)
-{
-    var result = await paymentTask;      // response came in time
-}
-else
-{
-    // timeout → show "payment pending", let it complete in background
-}
-```
 
 ### ★ Garbage collection & static variables – how does it work?
 *(no answer in notes)*
