@@ -189,3 +189,10 @@ An **`async` method without `await`** is a method marked `async` that has no `aw
 * **Result:** Warning आणि अतिरिक्त allocation overhead टाळून कोड अधिक स्पष्ट राहतो.
 
 </details>
+
+<details>
+<summary><strong>Task vs ValueTask </strong></summary>
+
+**Task** किंवा **Task< T >** हा **reference type** आहे, तर **ValueTask** किंवा **ValueTask < T > ** हा **value type** आहे. **Task** किंवा **Task<T>** हा async operations साठी आपला **default** पर्याय आहे आणि त्यासाठी **heap allocation** करावे लागते. याउलट, **ValueTask** हा जेव्हा result आधीच तयार असतो किंवा **fast path** वरून मिळतो, तेव्हा **heap allocation** वाचवण्यासाठी वापरला जातो. तसेच, **Task** किंवा **Task<T>** आपण कितीही वेळा **await** करू शकतो, पण **ValueTask** हा **फक्त एकदाच await** करायचा असतो.
+</details>
+
