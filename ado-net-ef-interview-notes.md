@@ -153,3 +153,45 @@ if (needDepartmentData)
 - त्या table ला **`[Keyless]`** किंवा **`HasNoKey()`** द्वारे configure केले जाते.
 - असे केल्यावर ती entity **फक्त SELECT (read) साठी** वापरली जाते.
 - हे configure न करता आपण जर `Add-Migration` run केले तर **DbContext error** येतो.
+
+## What is the difference between **Func**, **Action** and **Predicate** in C#?
+ 
+## Answer
+ 
+All three are **built-in generic delegates**, used to pass methods around as parameters (commonly as lambdas).
+ 
+- **Func** is used when the method **returns a value**. It takes 0 to 16 input parameters, and the **last generic type is the return type**.
+- **Action** is used when the method **returns nothing** (`void`). It also takes 0 to 16 input parameters.
+- **Predicate** takes **exactly one** input parameter and **always returns `bool`**, so it's used for checking a condition. It's essentially the same as `Func<T, bool>`.
+ 
+## Example
+ 
+```csharp
+Func<int, int, int> add = (a, b) => a + b;           // returns int
+Action<string> log = msg => Console.WriteLine(msg);  // returns void
+Predicate<int> isEven = n => n % 2 == 0;             // returns bool
+ 
+Console.WriteLine(add(2, 3));   // 5
+log("Hello");                   // Hello
+Console.WriteLine(isEven(4));   // True
+```
+ 
+## Quick Comparison
+ 
+| Delegate       | Inputs    | Returns          | Typical use                    |
+|----------------|-----------|------------------|--------------------------------|
+| `Func<T, TResult>` | 0 to 16 | a value        | calculations, transformations  |
+| `Action<T>`    | 0 to 16   | nothing (`void`) | logging, side effects          |
+| `Predicate<T>` | exactly 1 | `bool`           | checking a condition           |
+ 
+## Where They're Used
+ 
+- LINQ methods like `Where` and `Select` take a **Func** (`Where` takes `Func<T, bool>`).
+- Older methods like `List<T>.FindAll` and `Array.Find` take a **Predicate**.
+ 
+```csharp
+var numbers = new List<int> { 1, 2, 3, 4 };
+ 
+numbers.FindAll(n => n % 2 == 0);   // Predicate<int>
+numbers.Where(n => n % 2 == 0);     // Func<int, bool>
+```
