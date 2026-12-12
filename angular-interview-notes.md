@@ -537,25 +537,20 @@ export const routes: Routes = [
 | **`cd.detach()`** | तो component **संपूर्ण change detection cycle मधून बाहेर** जातो |
 | **`cd.reattach()`** | गरज संपल्यानंतर तो component **पुन्हा change detection cycle शी जोडण्यासाठी** हा method use होतो |
 
-### Signals
+## Signals
 - आपण जेव्हा **Signals** use करतो, तेव्हा **all application check करावे लागत नाही**.
 - Signal हा **directly Angular ला सांगतो** की **change कुठे झाला आहे** आणि **dependency** सुद्धा.
 
 
-# `computed` कसं काम करतं
+### `computed` कसं काम करतं
 
 - त्यात वापरलेल्या कोणत्याही signal ची value बदलली की तो "जुना (dirty)" होतो.
-- त्यानंतर कोणी त्याला पहिल्यांदा वाचलं तेव्हाच तो पुन्हा calculate होतो.
+- त्यानंतर कोणी त्याला पहिल्यांदा वाचलं तेव्हाच तो पुन्हा calculate (compute) होतो.
 - Signal बदलला नसेल तर cache मधली value मिळते.
+- `computed` म्हणजे **इतर signals वरून आपोआप बनणारी value**. Source signal बदलला की ती नवीन value देते, आणि तुम्ही ती स्वतः `.set()` करू शकत नाही (read-only).
+- **Excel उपमा:** `A1` आणि `A2` मध्ये numbers, `A3 = A1 + A2` हा formula. A1 बदललं की A3 आपोआप बदलतं. इथे A1, A2 म्हणजे `signal`, आणि A3 म्हणजे `computed`.
 
-
-## एका वाक्यात
-
-`computed` म्हणजे **इतर signals वरून आपोआप बनणारी value**. Source signal बदलला की ती नवीन value देते, आणि तुम्ही ती स्वतः `.set()` करू शकत नाही (read-only).
-
-**Excel उपमा:** `A1` आणि `A2` मध्ये numbers, `A3 = A1 + A2` हा formula. A1 बदललं की A3 आपोआप बदलतं. इथे A1, A2 म्हणजे `signal`, आणि A3 म्हणजे `computed`.
-
-## आपल्या Cart उदाहरणात
+### Cart उदाहरणात
 
 ```typescript
 items = signal<CartItem[]>([...]);
@@ -566,15 +561,16 @@ total = computed(() => this.items().reduce((sum, i) => sum + i.price * i.qty, 0)
 
 ---
 
-# `effect` कसं काम करतं
+### `effect` कसं काम करतं
 
-## एका वाक्यात
-
-`effect` म्हणजे एक **function जो आतल्या signals बदलले की आपोआप पुन्हा चालतो**. तो value परत देत नाही, तो काहीतरी "करण्यासाठी" (side-effect) असतो.
-
+- `effect` म्हणजे एक **function जो आतल्या signals बदलले की आपोआप पुन्हा चालतो**.
+- तो value परत देत नाही, तो काहीतरी "करण्यासाठी" after signal change (side-effect) असतो.
+- **एकदा चालतो आणि मग बदलावर:** component बनल्यावर पहिल्यांदा चालतो, मग signal बदलला की पुन्हा.
+- **लगेच नाही, batch होऊन:** तुमचा चालू method संपल्यावर, पुढच्या change detection फेरीत चालतो. एका method मध्ये signal 3 वेळा बदलला तरी effect **एकदाच** (latest value सोबत) चालतो.
+-  **Injection context मध्ये register करा:** constructor किंवा field initializer मध्ये. दुसरीकडे लिहायचा असेल तर `Injector` द्यावा लागतो.
 **उपमा:** Signal म्हणजे नोटीस बोर्ड, effect म्हणजे त्यावर लक्ष ठेवणारा माणूस. नोटीस बदलली की त्याला निरोप जातो आणि तो आपलं काम करतो.
 
-## आपल्या Cart उदाहरणात
+### Cart उदाहरणात
 
 ```typescript
 constructor() {
@@ -584,21 +580,14 @@ constructor() {
 }
 ```
 
-## मुख्य मुद्दे
 
-1. **Dependency tracking:** effect च्या आत जे signals वाचले (`this.items()`), ते आपोआप dependency होतात.
-2. **एकदा चालतो आणि मग बदलावर:** component बनल्यावर पहिल्यांदा चालतो, मग signal बदलला की पुन्हा.
-3. **लगेच नाही, batch होऊन:** तुमचा चालू method संपल्यावर, पुढच्या change detection फेरीत चालतो. एका method मध्ये signal 3 वेळा बदलला तरी effect **एकदाच** (latest value सोबत) चालतो.
-4. **Timer नाही:** `debounceTime` सारखा ठराविक वेळ थांबत नाही, फक्त चालू काम संपण्याची वाट पाहतो.
-5. **Injection context मध्ये register करा:** constructor किंवा field initializer मध्ये. दुसरीकडे लिहायचा असेल तर `Injector` द्यावा लागतो.
-
-## वापर कुठे करायचा
+### वापर कुठे करायचा
 
 localStorage sync, logging, analytics, DOM/third-party library शी जोडणी.
 
 **टाळा:** effect मध्ये दुसरा signal `set` करणं. ते `computed` चं काम आहे.
 
-## `computed` vs `effect`
+### `computed` vs `effect`
 
 | | `computed` | `effect` |
 |---|---|---|
@@ -606,6 +595,9 @@ localStorage sync, logging, analytics, DOM/third-party library शी जोड�
 | value परत देतो? | हो | नाही |
 | कधी चालतो | कोणी वाचलं तेव्हा (lazy) | signal बदलल्यावर schedule होऊन |
 
-## Interview साठी एका वाक्यात
-
-> "An effect is a function that automatically re-runs when the signals it reads change. It's used for side effects like syncing to localStorage, and it runs during the next change detection cycle, batching multiple changes into one run."
+### १. Component communication (Signal-based)
+- input(): @Input() चा पर्याय. Parent कडून data घेतो, आणि तो readonly signal असतो. अनिवार्य असेल तर input.required<T>().
+- output(): @Output() चा पर्याय. Parent ला event पाठवतो (remove.emit(id)).
+- model(): input आणि output एकत्र. यामुळे [(value)] two-way binding चालतं.
+### २. Queries
+- viewChild(), viewChildren(), contentChild(), contentChildren(): @ViewChild वगैरेचे signal-based पर्याय.
