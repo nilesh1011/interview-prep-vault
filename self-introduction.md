@@ -1,6 +1,6 @@
 # Self Introduction
 
-1. Good morning, I am **Nilesh Patel**.
+1. Good morning, I am **Nilesh Patil**.
 2. I work as a **Senior Full-Stack Developer**.
 3. I have over **8+ years** of experience in web application development.
 4. My primary focus is on the **Microsoft .NET stack** along with modern front-end frameworks.
@@ -36,7 +36,7 @@ In my last organization, **Ampity Infotech**, I worked on three products for US 
   </details>
 
 
-1. Good morning, I am **Nilesh Patel**.
+1. Good morning, I am **Nilesh Patil**.
 2. I work as a **Senior Full-Stack Developer**.
 3. I have over **8+ years** of experience in web application development.
 4. My primary focus is on the **Microsoft .NET stack** along with modern front-end frameworks.
