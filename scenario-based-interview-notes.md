@@ -4,6 +4,90 @@
 
 ---
 
+# दोन Technical Issues that I faced on production
+
+<details>
+<summary><b>१. Socket Exhaustion (TSA)</b> </summary>
+
+#### कोणत्या services मध्ये?
+**Event Registration service → Player service** (हे **उदाहरण** आहे. तुमच्या कोड किंवा logs मध्ये खात्री करा.)
+
+#### फ्लो
+प्लेयर रजिस्टर करतो → API Gateway → Event Registration service → Refit कॉल → Player service (प्लेयरची माहिती)
+
+#### Problem
+"Registration सुरू झाल्यावर production मध्ये Event Registration service कडून Player service ला होणारे कॉल्स अधूनमधून fail होत होते. Dev आणि QA मध्ये हे येत नव्हतं."
+
+#### Investigation
+"CloudWatch logs मध्ये `SocketException` दिसलं. EC2 server वर `netstat` ने पाहिल्यावर खूप connections `TIME_WAIT` मध्ये होते."
+
+#### Root cause
+"प्रत्येक request साठी नवीन `HttpClient` तयार करून Refit client बनवला जात होता."
+
+```csharp
+// चूक: प्रत्येक request ला नवीन HttpClient
+var client = new HttpClient { BaseAddress = new Uri(playerUrl) };
+var api = RestService.For<IPlayerApi>(client);
+```
+
+"HttpClient dispose केला तरी connection काही वेळ `TIME_WAIT` मध्ये राहतं. Traffic वाढला की उपलब्ध ports संपतात."
+
+#### Solution
+```csharp
+// Program.cs
+builder.Services
+    .AddRefitClient<IPlayerApi>()
+    .ConfigureHttpClient(c => c.BaseAddress = new Uri(playerUrl));
+```
+
+"आता `IPlayerApi` constructor मध्ये inject होतो. `IHttpClientFactory` आतला message handler पुन्हा वापरते, त्यामुळे connections reuse होतात."
+
+#### Result
+"Socket errors बंद झाले आणि connections ची संख्या स्थिर राहिली."
+
+#### Follow-up प्रश्न
+- **Static `HttpClient` का नाही?** चालतो, पण DNS बदलांसाठी `PooledConnectionLifetime` सेट करावा लागतो.
+- **Factory handler किती वेळ ठेवते?** Default २ मिनिटं.
+- **Dev मध्ये का आलं नाही?** तिथे traffic कमी होता.
+- **Circuit breaker ने सुटलं असतं का?** नाही. तो connection reuse करत नाही.
+- **Fix कसा तपासला?** Load test करून connections ची संख्या पाहता येते. तुम्ही काय केलं ते सांगा.
+
+</details>
+
+<details>
+<summary><b>२. Screen Size Issue (SignX)</b></summary>
+
+#### Problem
+"Admin ने मोठ्या screen वर ठेवलेले textbox आणि signature fields, प्लेयरच्या laptop किंवा mobile वर वेगळ्या जागी दिसत होते."
+
+#### Root cause
+"Position आणि size screen च्या pixels मध्ये सेव्ह होत होते. Screen बदलली की PDF page ची दाखवलेली साईज बदलते, पण pixels तेच राहतात."
+
+#### Solution
+"x, y, width, height हे PDF page च्या टक्केवारीत सेव्ह केले. Render करताना चालू page साईजवरून pixels काढले."
+
+```ts
+// सेव्ह करताना
+xPercent = (x / pageWidth) * 100;
+yPercent = (y / pageHeight) * 100;
+
+// दाखवताना
+x = (xPercent / 100) * currentPageWidth;
+y = (yPercent / 100) * currentPageHeight;
+```
+
+`width` आणि `height` साठीही हाच हिशोब. Screen resize झाली की controls पुन्हा render करायचे.
+
+#### Result
+"सगळ्या screen sizes वर controls एकाच जागी दिसू लागले आणि final PDF मध्येही बरोबर आले."
+
+#### Follow-up प्रश्न
+- **Multiple pages?** प्रत्येक control सोबत page number सेव्ह करायचा.
+- **Final PDF मध्ये जागा कशी जुळवली?** PDF च्या coordinates मध्ये सहसा origin खाली डावीकडे असतो, तर browser मध्ये वर डावीकडे. तसं असेल तर y उलटा करावा लागतो. तुमच्या PDF API चा नियम तपासा.
+
+</details>
+
+
 ## Part 1: Production, API & Angular Scenarios (Q1–Q7)
 
 ### 1) Locally working fine, but problem in production?
