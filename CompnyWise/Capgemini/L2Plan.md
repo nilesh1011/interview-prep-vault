@@ -6,7 +6,7 @@
 
 ## Priority 1: Project आणि Introduction (सर्वात आधी)
 
-- [ ] 1.5 मिनिटांची self-introduction लिहून पाठ करा
+- [x] 1.5 मिनिटांची self-introduction लिहून पाठ करा
 - [ ] Signetix साठी STAR तयार करा (Problem, भूमिका, काय बनवलं, Result)
 - [ ] TSA साठी STAR तयार करा
 - [ ] DC-AI साठी STAR तयार करा
