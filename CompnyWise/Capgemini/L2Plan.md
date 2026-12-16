@@ -10,15 +10,15 @@
 - [x] Signetix साठी STAR तयार करा (Problem, भूमिका, काय बनवलं, Result)
 - [x] TSA साठी STAR तयार करा
 - [x] DC-AI साठी STAR तयार करा
-- [ ] प्रत्येक project चा architecture diagram कागदावर काढा
-- [ ] प्रत्येक project 3-4 मिनिटांत समजावण्याचा सराव करा
-- [ ] "सर्वात कठीण problem" ची 1 खरी गोष्ट तयार करा
-- [ ] "Production मधला issue" ची 1 खरी गोष्ट तयार करा
+- [x] प्रत्येक project चा architecture diagram कागदावर काढा
+- [x] प्रत्येक project 3-4 मिनिटांत समजावण्याचा सराव करा
+- [x] "सर्वात कठीण problem" ची 1 खरी गोष्ट तयार करा
+- [x] "Production मधला issue" ची 1 खरी गोष्ट तयार करा
 - [ ] 20% infra cost कशी कमी झाली त्याचं कारण स्पष्ट सांगता येईल
-- [ ] DocuSign replace करण्याचं कारण आणि फायदा सांगता येईल
+- [x] DocuSign replace करण्याचं कारण आणि फायदा सांगता येईल
 - [ ] Resume दुरुस्त करा: Ampity च्या तारखा (April 2021 - June 2026)
 - [ ] Resume दुरुस्त करा: React साठी "Architected" ऐवजी "Developed and maintained"
-- [ ] Gap (June 2026 नंतर) साठी खरं उत्तर तयार ठेवा
+- [x] Gap (June 2026 नंतर) साठी खरं उत्तर तयार ठेवा
 
 ---
 
