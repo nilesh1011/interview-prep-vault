@@ -7,9 +7,9 @@
 ## Priority 1: Project आणि Introduction (सर्वात आधी)
 
 - [x] 1.5 मिनिटांची self-introduction लिहून पाठ करा
-- [ ] Signetix साठी STAR तयार करा (Problem, भूमिका, काय बनवलं, Result)
-- [ ] TSA साठी STAR तयार करा
-- [ ] DC-AI साठी STAR तयार करा
+- [x] Signetix साठी STAR तयार करा (Problem, भूमिका, काय बनवलं, Result)
+- [x] TSA साठी STAR तयार करा
+- [x] DC-AI साठी STAR तयार करा
 - [ ] प्रत्येक project चा architecture diagram कागदावर काढा
 - [ ] प्रत्येक project 3-4 मिनिटांत समजावण्याचा सराव करा
 - [ ] "सर्वात कठीण problem" ची 1 खरी गोष्ट तयार करा
