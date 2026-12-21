@@ -14,7 +14,62 @@ DB ⇄ Web API ⇄ Android app / Web app
 ```
 
 ### 184) What are HTTP verbs or HTTP methods?
-- `GET`, `POST`, `PUT`, `DELETE`, `PATCH`
+- `OPTIONS`, `GET`, `POST`, `PUT`, `DELETE`, `PATCH`
+
+
+<details>
+<summary><b> OPTIONS म्हणजे काय?</b></summary>
+
+OPTIONS ही एक HTTP मेथड आहे. तिच्याद्वारे क्लायंट सर्व्हरला विचारतो, "या URL वर मला कोणत्या मेथड्स आणि हेडर्स वापरायची परवानगी आहे?" ती डेटा वाचत किंवा बदलत नाही, फक्त माहिती देते.
+
+```http
+OPTIONS /api/users HTTP/1.1
+Host: example.com
+```
+
+```http
+HTTP/1.1 204 No Content
+Allow: GET, POST, PUT, PATCH, DELETE, OPTIONS
+```
+
+<b>२. CORS preflight (सर्वात महत्त्वाचा उपयोग)</b>
+
+समजा फ्रंटएंड `app.com` वर आहे आणि API `api.com` वर आहे. `PUT`, `PATCH`, `DELETE` रिक्वेस्ट, किंवा `Authorization` सारखे हेडर असलेली रिक्वेस्ट पाठवण्यापूर्वी ब्राउझर **आपोआप** एक OPTIONS रिक्वेस्ट पाठवतो.
+
+ब्राउझरची रिक्वेस्ट:
+
+```http
+OPTIONS /users/1 HTTP/1.1
+Host: api.com
+Origin: https://app.com
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: Authorization
+```
+
+सर्व्हरचे उत्तर:
+
+```http
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: https://app.com
+Access-Control-Allow-Methods: GET, PUT, DELETE
+Access-Control-Allow-Headers: Authorization
+```
+
+परवानगी असेल तरच ब्राउझर खरी `PUT` रिक्वेस्ट पाठवतो, नाहीतर CORS error येतो.
+
+३. Safe आणि Idempotent म्हणजे काय?</b>
+
+- **Safe:** सर्व्हरवरील डेटा बदलत नाही.
+- **Idempotent:** तीच रिक्वेस्ट कितीही वेळा पाठवली तरी परिणाम तोच राहतो.
+
+OPTIONS ही दोन्ही आहे.
+
+
+<b>४. इंटरव्ह्यूसाठी छोटं उत्तर</b>
+
+> "OPTIONS ही HTTP मेथड एखाद्या resource साठी कोणत्या मेथड्स आणि हेडर्स allowed आहेत हे सांगते. ती safe आणि idempotent आहे. ब्राउझर CORS मध्ये preflight रिक्वेस्टसाठी तिचा वापर करतो."
+
+</details>
 
 ### 185) Difference between REST API and Web API
 - **REST** is a set of rules / guidelines.
