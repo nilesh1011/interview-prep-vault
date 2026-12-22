@@ -221,7 +221,7 @@ public ActionResult GoToAbout()
 *(crossed out / no answer in notes)*
 
 ### 234) What are SOLID principles and the difference from design patterns?
-- **SOLID principles** → **must follow**.
+- **SOLID principles** → **must follow**.[SOLID Principles](./Points/solid-principles-player-registration.md)
 - **Design pattern** → we have to **choose 1 pattern at a time** (as needed).
 
 1. **S**ingle Responsibility Principle -`PlayerService` फक्त player सांभाळतो, `PaymentService` payment, `EmailService` email.
@@ -229,8 +229,10 @@ public ActionResult GoToAbout()
 3. **L**iskov Substitution Principle -*Child class ने parent ची जागा घेतली तरी program तुटू नये.*
 
 `CardPayment` किंवा `UpiPayment` कोणतीही `IPaymentMethod` म्हणून वापरली तरी `Pay()` नीट चालला पाहिजे. जर एखादी class `Pay()` मध्ये `NotImplementedException` टाकत असेल, तर ते LSP चे उल्लंघन आहे.
+
 4. **I**nterface Segregation Principle -Free event ची registration करणाऱ्या class ला payment नको, तरी interface मुळे ProcessPayment implement करावंच लागतं
-5. **D**ependency Inversion Principle - **Concrete class वर नाही, abstraction वर अवलंबून रहा.**
+
+5. **D**ependency Inversion Principle - **Concrete class वर नाही, abstraction वर अवलंबून रहा.** Constructor मधून interface inject केल्यामुळे class आणि dependency यांची जोडणी सैल राहते, implementation बदलणं सोपं जातं, आणि unit test मध्ये mock देता येतो.
 
 ### 240) What is the DRY principle?
 - **Don't Repeat Yourself**
