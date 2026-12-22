@@ -224,49 +224,13 @@ public ActionResult GoToAbout()
 - **SOLID principles** → **must follow**.
 - **Design pattern** → we have to **choose 1 pattern at a time** (as needed).
 
-1. **S**ingle Responsibility Principle
-2. **O**pen/Closed Principle
-3. **L**iskov Substitution Principle
-4. **I**nterface Segregation Principle
-5. **D**ependency Inversion Principle
+1. **S**ingle Responsibility Principle -`PlayerService` फक्त player सांभाळतो, `PaymentService` payment, `EmailService` email.
+2. **O**pen/Closed Principle -नवीन payment type (उदा. NetBanking) आली तर `if-else` मध्ये बदल नको, फक्त नवीन class जोडा
+3. **L**iskov Substitution Principle -*Child class ने parent ची जागा घेतली तरी program तुटू नये.*
 
-### 235) Single Responsibility Principle (SRP)
-- A class should have **only one responsibility**.
-- एका class बदलण्याचे **फक्त १ आणि १च कारण** असले पाहिजे.
-
-**उदा.:**
-- समजा तुम्ही `Invoice` नावाचा class बनवला. तोच class invoice ची रक्कम calculate करतोय, तोच DB मध्ये save करतोय आणि तोच Email पाठवतोय. जर उद्या email ची design बदलली तर तुम्हाला Invoice class मध्ये बदल करावा लागेल, जे **चुकीचे** आहे.
-- **योग्य पद्धत:** आपण **3 separate classes** बनवू:
-  1. `InvoiceCalculator`
-  2. `InvoiceRepository`
-  3. `EmailService`
-
-### 236) Open/Closed Principle (OCP)
-- **Open for extension, closed for modification.**
-
-**उदा.:**
-- जर `NotificationSender` class मध्ये तुम्ही type वरून SMS किंवा WhatsApp message send करत असाल आणि उद्या Email add करण्यासाठी existing class बदलावा लागला, तर ती **चुकीची** पद्धत आहे.
-- त्याऐवजी **`INotification`** तयार करा:
-  1. `WhatsApp : INotification`
-  2. `SMS : INotification`
-  3. `Email : INotification`
-
-### 237) Liskov Substitution Principle (LSP)
-- **Object of a child class must be able to replace an object of the parent class.**
-- जर B हा A चा child असेल, तर A च्या जागी B ठेवल्यास प्रोग्राम **without error** run झाला पाहिजे.
-
-### 238) Interface Segregation Principle (ISP)
-- **Do not force a class to implement methods it does not use.** Keep interfaces **small & specific**.
-
-**उदा.:**
-- समजा `IMachine` नावाचा एक मोठा interface आहे, ज्यामध्ये `Print()`, `Scan()` आणि `Fax()` अशा 3 methods आहेत. आता तुमच्याकडे 1 साधा printer आहे जो फक्त print करू शकतो. तरीही interface मुळे त्याला बळजबरीने `Scan()` & `Fax()` च्या रिकाम्या methods लिहाव्या लागतील.
-
-### 239) Dependency Inversion Principle (DIP)
-- **High-level class must not depend on a low-level class.**
-
-**उदा.:**
-- समजा `Car` नावाचा class बनवला आणि त्याच्या आत direct `PetrolEngine` class चा object तयार केला, तर ते चुकीचे आहे.
-- `IEngine` नावाचा interface तयार करा. **[rest of the example cut off in photo]**
+`CardPayment` किंवा `UpiPayment` कोणतीही `IPaymentMethod` म्हणून वापरली तरी `Pay()` नीट चालला पाहिजे. जर एखादी class `Pay()` मध्ये `NotImplementedException` टाकत असेल, तर ते LSP चे उल्लंघन आहे.
+4. **I**nterface Segregation Principle -Free event ची registration करणाऱ्या class ला payment नको, तरी interface मुळे ProcessPayment implement करावंच लागतं
+5. **D**ependency Inversion Principle - **Concrete class वर नाही, abstraction वर अवलंबून रहा.**
 
 ### 240) What is the DRY principle?
 - **Don't Repeat Yourself**
