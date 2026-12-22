@@ -221,7 +221,7 @@ public ActionResult GoToAbout()
 *(crossed out / no answer in notes)*
 
 ### 234) What are SOLID principles and the difference from design patterns?
-- **SOLID principles** → **must follow**.[SOLID Principles](./Points/solid-principles-player-registration.md)
+- **SOLID principles** → **must follow**.[SOLID Principles](./Points/SOLID.md)
 - **Design pattern** → we have to **choose 1 pattern at a time** (as needed).
 
 1. **S**ingle Responsibility Principle -`PlayerService` फक्त player सांभाळतो, `PaymentService` payment, `EmailService` email.
