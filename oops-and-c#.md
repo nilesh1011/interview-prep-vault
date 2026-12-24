@@ -77,10 +77,10 @@ When we write C# code, it goes through a two-step compilation process. First, th
 <details>
 <summary><b>6) What are the types of class?</b></summary>
 
-- Abstract
-- Static
-- Partial
-- Sealed
+  - Abstract: वारसा देण्यासाठी
+  - Sealed: वारसा बंद
+  - Static: object नाही
+  - Partial: अनेक files
 
 </details>
 
