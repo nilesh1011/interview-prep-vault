@@ -89,6 +89,9 @@ When we write C# code, it goes through a two-step compilation process. First, th
 
 - Not possible for: **Abstract, Private (constructor), Static**
 
+- **Static** → never
+- **Abstract** → not directly; `Payment p = new CardPayment();`
+- **Private constructor** → not from outside, only inside the class (Singleton pattern)
 </details>
 
 <details>
