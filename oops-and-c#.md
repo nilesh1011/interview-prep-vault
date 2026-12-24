@@ -249,7 +249,73 @@ Methods differ by:
 <summary><b>26) Difference between method overriding & hiding</b></summary>
 
 - Hiding uses the **`new`** keyword and gives a completely new implementation.
+# Method Overriding vs Method Hiding (सोप्या मराठीत)
 
+## 1. हे कुठे बसते?
+
+**Polymorphism** = एक नाव, अनेक रूपे
+
+- **Compile time** → Method **Overloading** (नाव तेच, parameters वेगळे)
+- **Runtime** → Method **Overriding** (नाव आणि parameters तेच, काम वेगळे)
+
+**Method Hiding** overriding सारखे दिसते, पण ते runtime polymorphism **नाही**.
+
+## 2. आधी Reference आणि Object
+
+```csharp
+Parent p = new Child();
+//  ↑    ↑       ↑
+// प्रकार reference खरा object
+```
+
+- `=` च्या **डावीकडे** → reference चा प्रकार (remote)
+- `new` च्या **पुढे** → खरा object (TV)
+
+## 3. Code
+
+```csharp
+class Parent
+{
+    public virtual void A() => Console.WriteLine("Parent A");
+    public void B() => Console.WriteLine("Parent B");
+}
+
+class Child : Parent
+{
+    public override void A() => Console.WriteLine("Child A");   // Overriding
+    public new void B() => Console.WriteLine("Child B");        // Hiding
+}
+```
+
+## 4. Output
+
+| Code | `c.A()` (override) | `c.B()` (new) |
+|---|---|---|
+| `Child c = new Child();` | Child A | Child B |
+| `Parent c = new Parent();` | Parent A | Parent B |
+| `Parent c = new Child();` | **Child A** | **Parent B** |
+| `Child c = new Parent();` | ❌ compile error | ❌ compile error |
+
+`Child c = new Parent();` चालत नाही, कारण प्रत्येक Child हा Parent असतो, पण प्रत्येक Parent हा Child नसतो.
+
+## 5. फरक
+
+| | Overriding | Hiding |
+|---|---|---|
+| Keyword | `override` | `new` |
+| Parent method | `virtual` / `abstract` / `override` हवी | कोणतीही चालते |
+| काय होते | Parent ची method **बदलते** | त्याच नावाची **वेगळी** method बनते |
+| काय पाहतो | **Object** | **Reference** |
+| कधी ठरते | Runtime | Compile time |
+
+## 6. लक्षात ठेवा
+
+> **Override = बदलणे → object कोणाचा?**
+> **Hiding (`new`) = झाकणे → reference कोणाचा?**
+
+## 7. Interview Answer (English)
+
+> A parent reference can hold a child object, but a child reference cannot hold a parent object. Overriding replaces the parent's virtual or abstract method using `override`, and the call depends on the object type. Hiding creates a separate method with the same signature using `new`, and the call depends on the reference type.
 </details>
 
 <details>
