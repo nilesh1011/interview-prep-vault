@@ -46,6 +46,10 @@ When we write C# code, it goes through a two-step compilation process. First, th
 4. **SOLID** - on top of 4 pillers I followed the SOLID design principle to apply OOP properly
 </details>
 
+- **Encapsulation** → private fields, public properties.
+- **Abstraction** → show *what*, hide *how* (वेगळे payment types → common ammount validation for all types → वेगळा Pay for each type → to add नवीन type सोपा).
+- **Inheritance** → `CardPayment : Payment`
+- **Polymorphism** → same `Pay()` in base class, different behavior
 <details>
 <summary><b>3) What are the advantages of OOPS?</b></summary>
 
