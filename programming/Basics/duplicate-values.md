@@ -21,3 +21,19 @@ Having count(*)>1
         {
             Console.WriteLine(item);
         }
+
+       //OR
+
+       
+int[] numbers = { 1, 2, 3, 4, 5, 3, 3, 4, 2 };
+int[] uniqueNumbers = numbers.Distinct().ToArray();
+// Result: [1, 2, 3, 4, 5]
+```
+
+### C#
+```c#
+
+int[] numbers = { 1, 2, 3, 4, 5, 3, 3, 4, 2 };
+HashSet<int> uniqueSet = new HashSet<int>(numbers);
+int[] uniqueNumbers = uniqueSet.ToArray();
+// Result: [1, 2, 3, 4, 5]
