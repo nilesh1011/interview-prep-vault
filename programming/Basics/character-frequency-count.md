@@ -15,6 +15,7 @@ class Program
 
         foreach (char c in text)
         {
+           if(char.IsWhiteSpace(c)) continue; 
             if (charCount.ContainsKey(c))
             {
                 charCount[c]++;
