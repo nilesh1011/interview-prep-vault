@@ -196,3 +196,67 @@ An **`async` method without `await`** is a method marked `async` that has no `aw
 **Task** किंवा **Task< T >** हा **reference type** आहे, तर **ValueTask** किंवा **ValueTask < T > ** हा **value type** आहे. **Task** किंवा **Task<T>** हा async operations साठी आपला **default** पर्याय आहे आणि त्यासाठी **heap allocation** करावे लागते. याउलट, **ValueTask** हा जेव्हा result आधीच तयार असतो किंवा **fast path** वरून मिळतो, तेव्हा **heap allocation** वाचवण्यासाठी वापरला जातो. तसेच, **Task** किंवा **Task<T>** आपण कितीही वेळा **await** करू शकतो, पण **ValueTask** हा **फक्त एकदाच await** करायचा असतो.
 </details>
 
+<details>
+<summary> # .NET मधील Deadlock</summary>
+
+## 1. Deadlock म्हणजे काय?
+दोन किंवा अधिक threads **एकमेकांकडे असलेल्या resource ची वाट पाहतात**, त्यामुळे कोणीच पुढे जात नाही.
+> Thread 1 कडे A आहे आणि B हवा. Thread 2 कडे B आहे आणि A हवा.
+
+## 2. Code उदाहरण
+```csharp
+// Thread 1
+lock (_a) { lock (_b) { } }
+// Thread 2 (उलटा क्रम → धोका)
+lock (_b) { lock (_a) { } }
+```
+
+## 3. कधी होतो? (चार अटी, एकत्र)
+- **Mutual exclusion:** resource एका वेळी एकालाच.
+- **Hold and wait:** एक धरून दुसऱ्याची वाट.
+- **No preemption:** जबरदस्तीने काढून घेता येत नाही.
+- **Circular wait:** वाट पाहण्याचे वर्तुळ.
+
+यातली एक अट मोडली तर deadlock होत नाही.
+
+## 4. Async मधील deadlock
+- `.Result` / `.Wait()` thread block करतात.
+- UI apps आणि जुन्या ASP.NET मध्ये `await` नंतरचा code त्याच thread वर यायचा प्रयत्न करतो, पण तो thread block असतो → deadlock.
+- **ASP.NET Core** मध्ये SynchronizationContext नाही, म्हणून हा प्रकार होत नाही.
+- Library code मध्ये `ConfigureAwait(false)` मदत करते.
+
+## 5. उपाय
+- सगळीकडे **एकाच क्रमाने lock** घ्या.
+- Lock **लहान** ठेवा; आत API/DB call टाळा.
+- **Timeout** वापरा: `Monitor.TryEnter`, `SemaphoreSlim.WaitAsync`.
+- **Async all the way** (`await`).
+- `lock` च्या आत `await` करता येत नाही; `SemaphoreSlim` वापरा.
+
+```csharp
+private readonly SemaphoreSlim _gate = new(1, 1);
+
+if (await _gate.WaitAsync(TimeSpan.FromSeconds(5)))
+{
+    try { await SaveAsync(); }
+    finally { _gate.Release(); }
+}
+```
+
+## 6. Deadlock vs Thread Starvation
+| Deadlock | Thread Pool Starvation |
+|---|---|
+| एकमेकांची वाट | मोकळा thread नाही |
+| आपोआप सुटत नाही | हळू हळू सुटू शकते, app खूप slow |
+| कारण: lock क्रम, blocking | कारण: blocking calls, sync I/O |
+
+## Interview Answer (English)
+> A deadlock happens when two or more threads wait for each other's resources, so none can proceed. I prevent it by acquiring locks in a consistent order, keeping locked sections small, using timeouts and using async/await instead of `.Result` or `.Wait()`. For async locking I use `SemaphoreSlim`. It is different from thread pool starvation, where there are no free threads because they are blocked.
+
+## In my word
+
+> A deadlock happens when **two or more threads wait on resources held by each other and neither can proceed** . To avoid it, we should **use async and await end-to-end instead of .Result or .Wait()**, **keep locked sections small**, **follow the same lock-acquisition order across the application**, and **use timeouts where needed**. **In modern** .NET and ASP.NET Core, classic SynchronizationContext deadlocks are much less common, so blocking calls mostly cause **thread-pool starvation** instead.
+
+
+## लक्षात ठेवा
+**क्रम एक, lock लहान, timeout ठेवा, `await` करा.**
+</details>
